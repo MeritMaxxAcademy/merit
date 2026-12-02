@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <base href="https://meritmaxxacademy.github.io/merit/" />
-  <title>Merit Maxx Academy | UPSC Principal &amp; Vice Principal Mock Tests</title>
+  <title>Merit Maxx Academy | All Courses &amp; Mock Test Series</title>
   <style>
     :root {
       --navy-dark: #071736;
@@ -67,7 +67,7 @@
 
     .brand span { color: var(--gold-light); }
 
-    .nav-buy {
+    .nav-btn {
       background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
       color: var(--navy-dark);
       text-decoration: none;
@@ -80,7 +80,7 @@
     .hero {
       background: radial-gradient(circle at top right, #163E82 0%, var(--navy-dark) 70%);
       color: var(--white);
-      padding: 42px 18px 48px;
+      padding: 44px 18px 50px;
       text-align: center;
       border-bottom: 3px solid var(--gold);
     }
@@ -100,32 +100,20 @@
       margin-bottom: 14px;
     }
 
-    .hero h1 { font-size: 2rem; font-weight: 900; line-height: 1.2; margin-bottom: 12px; }
+    .hero h1 { font-size: 2.05rem; font-weight: 900; line-height: 1.2; margin-bottom: 12px; }
     .hero h1 span { color: var(--gold-light); }
     .hero p { color: #CBD8F0; font-size: 0.98rem; margin-bottom: 22px; }
 
-    .hero-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-
     .btn-gold {
+      display: inline-block;
       background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
       color: var(--navy-dark);
       text-decoration: none;
       font-weight: 900;
-      padding: 13px 24px;
+      padding: 13px 26px;
       border-radius: 10px;
       font-size: 0.98rem;
       box-shadow: 0 6px 18px rgba(229, 181, 67, 0.3);
-    }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--white);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      text-decoration: none;
-      font-weight: 700;
-      padding: 13px 22px;
-      border-radius: 10px;
-      font-size: 0.98rem;
     }
 
     .section { max-width: 1140px; margin: 0 auto; padding: 46px 18px; }
@@ -133,13 +121,13 @@
     .section-header h2 { font-size: 1.75rem; font-weight: 900; color: var(--navy-dark); margin-bottom: 6px; }
     .section-header p { color: var(--text-muted); font-size: 0.96rem; }
 
-    .products-grid {
+    .courses-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
       gap: 24px;
     }
 
-    .card {
+    .course-card {
       background: var(--white);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -149,75 +137,81 @@
       flex-direction: column;
     }
 
-    .card.featured {
+    .course-card.live {
       border: 2.5px solid var(--gold-dark);
       box-shadow: 0 14px 34px rgba(200, 150, 36, 0.2);
     }
 
-    .card-banner {
+    .course-top {
       background: linear-gradient(135deg, #071736 0%, #0F3068 100%);
       padding: 22px 18px;
       text-align: center;
       border-bottom: 3px solid var(--gold);
     }
 
-    .banner-brand { color: var(--gold-light); font-size: 0.72rem; font-weight: 800; letter-spacing: 2px; margin-bottom: 6px; }
-    .banner-exam { color: var(--white); font-size: 1.05rem; font-weight: 800; margin-bottom: 12px; }
-    .banner-pill {
+    .course-academy {
+      color: var(--gold-light);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .course-pill {
       display: inline-block;
       background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
       color: var(--navy-dark);
       font-weight: 900;
-      font-size: 1.05rem;
-      padding: 6px 18px;
+      font-size: 1.02rem;
+      padding: 6px 16px;
       border-radius: 8px;
-      letter-spacing: 0.5px;
     }
 
-    .card-body { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; }
+    .course-card:not(.live) .course-pill {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
 
-    .card-tag {
+    .course-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .status-tag {
       display: inline-block;
       align-self: flex-start;
-      background: #EEF3FC;
-      color: var(--navy-mid);
       font-size: 0.74rem;
       font-weight: 800;
       padding: 3px 9px;
       border-radius: 6px;
       margin-bottom: 8px;
+      background: #EEF3FC;
+      color: var(--navy-mid);
     }
 
-    .card.featured .card-tag { background: #FFF3D1; color: #8A5D00; }
-    .card-title { font-size: 1.15rem; font-weight: 800; color: var(--navy-dark); margin-bottom: 10px; }
+    .course-card.live .status-tag {
+      background: #E6F7ED;
+      color: #137333;
+    }
 
-    .card-list {
-      list-style: none;
-      font-size: 0.88rem;
+    .course-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      margin-bottom: 8px;
+    }
+
+    .course-desc {
+      font-size: 0.9rem;
       color: var(--text-muted);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
       margin-bottom: 18px;
       flex-grow: 1;
     }
 
-    .card-list li::before { content: "✓ "; color: var(--navy-light); font-weight: 900; }
-
-    .price-box {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      margin-bottom: 14px;
-    }
-
-    .price-now { font-size: 1.6rem; font-weight: 900; color: var(--navy-dark); }
-    .price-old { font-size: 0.92rem; color: #8A99B5; text-decoration: line-through; }
-    .price-save { background: #E6F7ED; color: #137333; font-size: 0.74rem; font-weight: 800; padding: 3px 8px; border-radius: 5px; }
-
-    .buy-now-btn {
+    .open-btn {
       display: block;
       width: 100%;
       text-align: center;
@@ -225,10 +219,24 @@
       padding: 13px 16px;
       border-radius: 10px;
       font-weight: 900;
-      font-size: 1rem;
+      font-size: 0.98rem;
       background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
       color: var(--navy-dark);
       box-shadow: 0 6px 16px rgba(200, 150, 36, 0.25);
+    }
+
+    .soon-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.94rem;
+      background: #EEF3FC;
+      color: var(--navy-mid);
+      border: 1.5px solid #CBD8F0;
     }
 
     footer {
@@ -247,177 +255,100 @@
 <body>
 
   <div class="top-bar">
-    UPSC Principal / Vice Principal Mock Tests — ₹19 Each | Complete 5-Test Combo at ₹60
+    Merit Maxx Academy — Exam-Oriented Mock Test Series &amp; Study PDFs
   </div>
 
   <header>
     <div class="nav-container">
       <a href="index.html" class="brand">MERIT MAXX <span>ACADEMY</span></a>
-      <a href="mock-test.html?test=combo" class="nav-buy">5-Test Combo ₹60</a>
+      <a href="upsc-principal.html" class="nav-btn">UPSC Mock Tests</a>
     </div>
   </header>
 
   <section class="hero">
     <div class="hero-inner">
-      <span class="hero-badge">UPSC PRINCIPAL / VICE PRINCIPAL EXAM</span>
-      <h1>Full-Length <span>UPSC-Pattern</span> Mock Test Series</h1>
-      <p>120 MCQs per paper with complete Answer Key &amp; Detailed Explanations. Instant PDF download immediately after payment.</p>
-      <div class="hero-btns">
-        <a href="mock-test.html?test=combo" class="btn-gold">Buy 5-Test Combo — ₹60</a>
-        <a href="#store" class="btn-ghost">Buy Single Test — ₹19</a>
-      </div>
+      <span class="hero-badge">OFFICIAL TEST SERIES PORTAL</span>
+      <h1>Select Your Exam Course at <span>Merit Maxx Academy</span></h1>
+      <p>Full-length exam-pattern mock test series with detailed answer keys and instant PDF downloads.</p>
+      <a href="#courses" class="btn-gold">Explore All 5 Courses</a>
     </div>
   </section>
 
-  <main class="section" id="store">
+  <main class="section" id="courses">
     <div class="section-header">
-      <h2>Choose Your Mock Test</h2>
-      <p>Tap <strong>Buy Now</strong> on any test below to view details and proceed to checkout.</p>
+      <h2>Our Mock Test Courses</h2>
+      <p>Apna exam course select karein aur mock tests open karein.</p>
     </div>
 
-    <div class="products-grid">
+    <div class="courses-grid">
 
-      <!-- Complete 5-Test Combo -->
-      <article class="card featured">
-        <div class="card-banner">
-          <div class="banner-brand">MERIT MAXX ACADEMY</div>
-          <div class="banner-exam">UPSC Principal / Vice Principal</div>
-          <div class="banner-pill">COMPLETE 5-TEST COMBO</div>
+      <!-- Course 1: UPSC Principal / Vice Principal (LIVE) -->
+      <article class="course-card live">
+        <div class="course-top">
+          <div class="course-academy">MERIT MAXX ACADEMY</div>
+          <div class="course-pill">UPSC PRINCIPAL / VP</div>
         </div>
-        <div class="card-body">
-          <span class="card-tag">BEST VALUE • SAVE ₹35</span>
-          <h3 class="card-title">Complete 5-Mock Test Combo (Tests 1 to 5)</h3>
-          <ul class="card-list">
-            <li>All 5 Full-Length Papers (600 Unique MCQs)</li>
-            <li>Covers NEP 2020, CCS Rules, FR/SR, GFR 2017 &amp; Aptitude</li>
-            <li>Complete Answer Keys &amp; Explanations (5 PDFs)</li>
-          </ul>
-          <div class="price-box">
-            <span class="price-now">₹60</span>
-            <span class="price-old">₹95</span>
-            <span class="price-save">ALL 5 PDFs</span>
-          </div>
-          <a href="mock-test.html?test=combo" class="buy-now-btn">Buy Now — ₹60</a>
+        <div class="course-body">
+          <span class="status-tag">LIVE NOW • STARTING ₹19</span>
+          <h3 class="course-title">UPSC Principal / Vice Principal Mock Tests</h3>
+          <p class="course-desc">5 Full-Length Papers (120 MCQs each) covering NEP 2020, CCS Rules, FR/SR, GFR 2017 &amp; Aptitude. Individual test ₹19 ya Complete 5-Test Combo ₹60.</p>
+          <a href="upsc-principal.html" class="open-btn">Open Mock Tests &rarr;</a>
         </div>
       </article>
 
-      <!-- Mock Test 1 -->
-      <article class="card">
-        <div class="card-banner">
-          <div class="banner-brand">MERIT MAXX ACADEMY</div>
-          <div class="banner-exam">UPSC Principal / Vice Principal</div>
-          <div class="banner-pill">MOCK TEST 1</div>
+      <!-- Course 2: KVS Principal / Vice Principal -->
+      <article class="course-card">
+        <div class="course-top">
+          <div class="course-academy">MERIT MAXX ACADEMY</div>
+          <div class="course-pill">KVS PRINCIPAL / VP</div>
         </div>
-        <div class="card-body">
-          <span class="card-tag">FULL-LENGTH PAPER 1</span>
-          <h3 class="card-title">UPSC Principal / Vice Principal — Mock Test 1</h3>
-          <ul class="card-list">
-            <li>120 UPSC-Pattern Questions | 300 Marks</li>
-            <li>Includes Answer Key &amp; Step-by-Step Explanations</li>
-            <li>Instant Downloadable PDF</li>
-          </ul>
-          <div class="price-box">
-            <span class="price-now">₹19</span>
-            <span class="price-old">₹99</span>
-            <span class="price-save">81% OFF</span>
-          </div>
-          <a href="mock-test.html?test=1" class="buy-now-btn">Buy Now — ₹19</a>
+        <div class="course-body">
+          <span class="status-tag">COMING SOON</span>
+          <h3 class="course-title">KVS Principal / Vice Principal Mock Tests</h3>
+          <p class="course-desc">Kendriya Vidyalaya Sangathan Principal aur Vice Principal recruitment exam ke liye full-length mock tests aur administration notes.</p>
+          <a href="mailto:Dg19ninety7@gmail.com?subject=KVS%20Principal%20Mock%20Test%20Enquiry" class="soon-btn">Notify Me / Enquire</a>
         </div>
       </article>
 
-      <!-- Mock Test 2 -->
-      <article class="card">
-        <div class="card-banner">
-          <div class="banner-brand">MERIT MAXX ACADEMY</div>
-          <div class="banner-exam">UPSC Principal / Vice Principal</div>
-          <div class="banner-pill">MOCK TEST 2</div>
+      <!-- Course 3: NVS Principal / Vice Principal -->
+      <article class="course-card">
+        <div class="course-top">
+          <div class="course-academy">MERIT MAXX ACADEMY</div>
+          <div class="course-pill">NVS PRINCIPAL / VP</div>
         </div>
-        <div class="card-body">
-          <span class="card-tag">FULL-LENGTH PAPER 2</span>
-          <h3 class="card-title">UPSC Principal / Vice Principal — Mock Test 2</h3>
-          <ul class="card-list">
-            <li>120 Fresh Questions | 300 Marks</li>
-            <li>Statement &amp; Assertion-Reasoning Focus</li>
-            <li>Instant Downloadable PDF + Solutions</li>
-          </ul>
-          <div class="price-box">
-            <span class="price-now">₹19</span>
-            <span class="price-old">₹99</span>
-            <span class="price-save">81% OFF</span>
-          </div>
-          <a href="mock-test.html?test=2" class="buy-now-btn">Buy Now — ₹19</a>
+        <div class="course-body">
+          <span class="status-tag">COMING SOON</span>
+          <h3 class="course-title">NVS Principal / Vice Principal Mock Tests</h3>
+          <p class="course-desc">Navodaya Vidyalaya Samiti Principal aur Vice Principal pattern par aadharit residential school administration aur service rules practice papers.</p>
+          <a href="mailto:Dg19ninety7@gmail.com?subject=NVS%20Principal%20Mock%20Test%20Enquiry" class="soon-btn">Notify Me / Enquire</a>
         </div>
       </article>
 
-      <!-- Mock Test 3 -->
-      <article class="card">
-        <div class="card-banner">
-          <div class="banner-brand">MERIT MAXX ACADEMY</div>
-          <div class="banner-exam">UPSC Principal / Vice Principal</div>
-          <div class="banner-pill">MOCK TEST 3</div>
+      <!-- Course 4: EMRS Principal / Vice Principal -->
+      <article class="course-card">
+        <div class="course-top">
+          <div class="course-academy">MERIT MAXX ACADEMY</div>
+          <div class="course-pill">EMRS PRINCIPAL / VP</div>
         </div>
-        <div class="card-body">
-          <span class="card-tag">FULL-LENGTH PAPER 3</span>
-          <h3 class="card-title">UPSC Principal / Vice Principal — Mock Test 3</h3>
-          <ul class="card-list">
-            <li>120 Fresh Questions | 300 Marks</li>
-            <li>School Leadership, GeM, Pension &amp; Reasoning</li>
-            <li>Instant Downloadable PDF + Solutions</li>
-          </ul>
-          <div class="price-box">
-            <span class="price-now">₹19</span>
-            <span class="price-old">₹99</span>
-            <span class="price-save">81% OFF</span>
-          </div>
-          <a href="mock-test.html?test=3" class="buy-now-btn">Buy Now — ₹19</a>
+        <div class="course-body">
+          <span class="status-tag">COMING SOON</span>
+          <h3 class="course-title">EMRS Principal / Vice Principal Mock Tests</h3>
+          <p class="course-desc">Eklavya Model Residential Schools Principal aur Vice Principal exam ke liye complete syllabus mock test series.</p>
+          <a href="mailto:Dg19ninety7@gmail.com?subject=EMRS%20Principal%20Mock%20Test%20Enquiry" class="soon-btn">Notify Me / Enquire</a>
         </div>
       </article>
 
-      <!-- Mock Test 4 -->
-      <article class="card">
-        <div class="card-banner">
-          <div class="banner-brand">MERIT MAXX ACADEMY</div>
-          <div class="banner-exam">UPSC Principal / Vice Principal</div>
-          <div class="banner-pill">MOCK TEST 4</div>
+      <!-- Course 5: PGT / TGT Mathematics & Teaching Exams -->
+      <article class="course-card">
+        <div class="course-top">
+          <div class="course-academy">MERIT MAXX ACADEMY</div>
+          <div class="course-pill">PGT / TGT EXAMS</div>
         </div>
-        <div class="card-body">
-          <span class="card-tag">FULL-LENGTH PAPER 4</span>
-          <h3 class="card-title">UPSC Principal / Vice Principal — Mock Test 4</h3>
-          <ul class="card-list">
-            <li>120 Fresh Questions | 300 Marks</li>
-            <li>POCSO, RPwD, RTI Act, Accounting &amp; GK</li>
-            <li>Instant Downloadable PDF + Solutions</li>
-          </ul>
-          <div class="price-box">
-            <span class="price-now">₹19</span>
-            <span class="price-old">₹99</span>
-            <span class="price-save">81% OFF</span>
-          </div>
-          <a href="mock-test.html?test=4" class="buy-now-btn">Buy Now — ₹19</a>
-        </div>
-      </article>
-
-      <!-- Mock Test 5 -->
-      <article class="card">
-        <div class="card-banner">
-          <div class="banner-brand">MERIT MAXX ACADEMY</div>
-          <div class="banner-exam">UPSC Principal / Vice Principal</div>
-          <div class="banner-pill">MOCK TEST 5</div>
-        </div>
-        <div class="card-body">
-          <span class="card-tag">FULL-LENGTH PAPER 5</span>
-          <h3 class="card-title">UPSC Principal / Vice Principal — Mock Test 5</h3>
-          <ul class="card-list">
-            <li>120 Fresh Questions | 300 Marks</li>
-            <li>Final Full-Syllabus Revision Simulation</li>
-            <li>Instant Downloadable PDF + Solutions</li>
-          </ul>
-          <div class="price-box">
-            <span class="price-now">₹19</span>
-            <span class="price-old">₹99</span>
-            <span class="price-save">81% OFF</span>
-          </div>
-          <a href="mock-test.html?test=5" class="buy-now-btn">Buy Now — ₹19</a>
+        <div class="course-body">
+          <span class="status-tag">COMING SOON</span>
+          <h3 class="course-title">PGT / TGT Recruitment Mock Test Series</h3>
+          <p class="course-desc">KVS, NVS, EMRS aur DSSSB PGT/TGT recruitment exams ke liye subject-specific aur general paper practice tests.</p>
+          <a href="mailto:Dg19ninety7@gmail.com?subject=PGT%20TGT%20Mock%20Test%20Enquiry" class="soon-btn">Notify Me / Enquire</a>
         </div>
       </article>
 
@@ -427,7 +358,6 @@
   <footer>
     <p><strong>MERIT MAXX ACADEMY</strong> — Digital Educational Products</p>
     <p>Support Email: <a href="mailto:Dg19ninety7@gmail.com">Dg19ninety7@gmail.com</a></p>
-    <p>Digital PDFs are non-refundable once delivered. For payment issues, email your Razorpay Payment ID.</p>
   </footer>
 
 </body>
