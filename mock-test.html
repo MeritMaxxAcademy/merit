@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mock Test Details | Merit Maxx Academy</title>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <style>
+    :root {
+      --navy-dark: #071736;
+      --navy-mid: #0F3068;
+      --navy-light: #18428A;
+      --gold: #E5B543;
+      --gold-light: #F5CE67;
+      --gold-dark: #C89624;
+      --bg-page: #F4F7FC;
+      --text-dark: #0F1D36;
+      --text-muted: #52627E;
+      --white: #FFFFFF;
+      --border: #DCE4F2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--navy-dark);
+      border-bottom: 2px solid var(--gold);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 1.15rem;
+      letter-spacing: 1px;
+    }
+
+    .brand span {
+      color: var(--gold-light);
+    }
+
+    .back-link {
+      color: #D6E1F5;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .back-link:hover {
+      color: var(--gold-light);
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 28px auto 60px;
+      padding: 0 20px;
+    }
+
+    /* Quick Switcher Tabs */
+    .switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: var(--white);
+      color: var(--navy-mid);
+      border: 1px solid var(--border);
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--navy-dark);
+      color: var(--gold-light);
+      border-color: var(--navy-dark);
+    }
+
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: 0 10px 28px rgba(7, 23, 54, 0.06);
+    }
+
+    .badge {
+      display: inline-block;
+      background: #EEF3FC;
+      color: var(--navy-mid);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      color: var(--navy-dark);
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-bottom: 20px;
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .spec-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .spec-box span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .spec-box strong {
+      font-size: 1rem;
+      color: var(--navy-dark);
+    }
+
+    .sub-heading {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      margin-bottom: 10px;
+    }
+
+    .section-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.93rem;
+      color: var(--text-dark);
+      margin-bottom: 22px;
+    }
+
+    .section-list li::before {
+      content: "✓ ";
+      color: var(--navy-light);
+      font-weight: 900;
+    }
+
+    .blueprint-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 22px;
+      font-size: 0.88rem;
+    }
+
+    .blueprint-table th,
+    .blueprint-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .blueprint-table th {
+      background: var(--bg-page);
+      color: var(--navy-dark);
+      font-weight: 800;
+    }
+
+    .upsell-box {
+      background: #FFFDF5;
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+    }
+
+    .upsell-box a {
+      color: var(--navy-mid);
+      font-weight: 800;
+    }
+
+    /* Checkout Form */
+    .order-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .order-header h2 {
+      font-size: 1.2rem;
+      color: var(--navy-dark);
+    }
+
+    .price-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      background: var(--bg-page);
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+    }
+
+    .price-summary .total-label {
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .price-summary .total-amount {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--navy-dark);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 5px;
+    }
+
+    input {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--navy-mid);
+    }
+
+    .pay-btn {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+      color: var(--navy-dark);
+      border: none;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      margin-top: 6px;
+      box-shadow: 0 8px 20px rgba(200, 150, 36, 0.28);
+      transition: transform 0.18s;
+    }
+
+    .pay-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .trust-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+
+    @media (max-width:
+    
