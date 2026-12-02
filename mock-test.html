@@ -3,313 +3,147 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mock Test Details | Merit Maxx Academy</title>
-  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <title>Checkout | Merit Maxx Academy</title>
   <style>
-    :root {
-      --navy-dark: #071736;
-      --navy-mid: #0F3068;
-      --navy-light: #18428A;
-      --gold: #E5B543;
-      --gold-light: #F5CE67;
-      --gold-dark: #C89624;
-      --bg-page: #F4F7FC;
-      --text-dark: #0F1D36;
-      --text-muted: #52627E;
-      --white: #FFFFFF;
-      --border: #DCE4F2;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #F4F7FC; color: #0F1D36; line-height: 1.5; }
+    header { background: #071736; border-bottom: 2px solid #E5B543; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
+    .brand { color: #FFF; text-decoration: none; font-weight: 900; font-size: 1.1rem; }
+    .brand span { color: #F5CE67; }
+    .back { color: #D6E1F5; text-decoration: none; font-size: 0.9rem; font-weight: 700; }
+    .wrap { max-width: 680px; margin: 22px auto 50px; padding: 0 16px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+    .tab { text-decoration: none; padding: 7px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; background: #FFF; color: #0F3068; border: 1px solid #DCE4F2; }
+    .tab.active { background: #071736; color: #F5CE67; border-color: #071736; }
+    .card { background: #FFF; border: 1px solid #DCE4F2; border-radius: 16px; padding: 22px; box-shadow: 0 8px 24px rgba(7,23,54,0.07); margin-bottom: 18px; }
+    .badge { display: inline-block; background: #EEF3FC; color: #0F3068; font-size: 0.74rem; font-weight: 800; padding: 4px 10px; border-radius: 6px; margin-bottom: 8px; }
+    h1 { font-size: 1.45rem; color: #071736; margin-bottom: 8px; }
+    .desc { color: #52627E; font-size: 0.92rem; margin-bottom: 16px; }
+    .specs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .spec { background: #F4F7FC; border: 1px solid #DCE4F2; border-radius: 9px; padding: 10px 12px; }
+    .spec span { display: block; font-size: 0.72rem; color: #52627E; font-weight: 700; text-transform: uppercase; }
+    .spec strong { font-size: 0.95rem; color: #071736; }
+    .list { list-style: none; font-size: 0.9rem; display: flex; flex-direction: column; gap: 7px; }
+    .list li::before { content: "✓ "; color: #18428A; font-weight: 900; }
+    .price-bar { display: flex; justify-content: space-between; align-items: center; background: #F4F7FC; padding: 12px 14px; border-radius: 10px; margin-bottom: 16px; }
+    .price-bar strong { font-size: 1.6rem; color: #071736; }
+    .field { margin-bottom: 12px; }
+    label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 4px; color: #071736; }
+    input { width: 100%; padding: 11px 12px; border: 1.5px solid #DCE4F2; border-radius: 9px; font-size: 0.95rem; }
+    .btn { width: 100%; padding: 14px; border: none; border-radius: 10px; background: linear-gradient(90deg, #C89624, #F5CE67); color: #071736; font-size: 1.02rem; font-weight: 900; cursor: pointer; margin-top: 6px; }
+    .note { text-align: center; font-size: 0.78rem; color: #52627E; margin-top: 10px; }
+  </style>
+</head>
+<body>
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+  <header>
+    <a href="index.html" class="brand">MERIT MAXX <span>ACADEMY</span></a>
+    <a href="index.html" class="back">&larr; Back</a>
+  </header>
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-dark);
-      line-height: 1.6;
-    }
+  <main class="wrap">
+    <div class="tabs" id="tabs"></div>
 
-    header {
-      background: var(--navy-dark);
-      border-bottom: 2px solid var(--gold);
-      padding: 14px 20px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
+    <div class="card">
+      <span class="badge" id="badge">FULL-LENGTH PAPER 1</span>
+      <h1 id="title">UPSC Principal / Vice Principal — Mock Test 1</h1>
+      <p class="desc" id="desc">Balanced full-length practice paper aligned with the official UPSC Principal &amp; Vice Principal syllabus.</p>
 
-    .nav-container {
-      max-width: 1080px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
+      <div class="specs">
+        <div class="spec"><span>Questions</span><strong id="qCount">120 MCQs</strong></div>
+        <div class="spec"><span>Maximum Marks</span><strong id="mCount">300 Marks</strong></div>
+        <div class="spec"><span>Format</span><strong>Instant PDF</strong></div>
+        <div class="spec"><span>Solutions</span><strong>Answer Key + Notes</strong></div>
+      </div>
 
-    .brand {
-      color: var(--white);
-      text-decoration: none;
-      font-weight: 900;
-      font-size: 1.15rem;
-      letter-spacing: 1px;
-    }
+      <ul class="list" id="bullets">
+        <li>120 UPSC-pattern MCQs across Policy, CCS Rules, GFR 2017 &amp; Aptitude</li>
+        <li>Complete Answer Key and step-by-step explanations included</li>
+        <li>Instant downloadable PDF immediately after payment</li>
+      </ul>
+    </div>
 
-    .brand span {
-      color: var(--gold-light);
-    }
+    <div class="card">
+      <div class="price-bar">
+        <span>Total Payable</span>
+        <strong id="price">₹19</strong>
+      </div>
 
-    .back-link {
-      color: #D6E1F5;
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
+      <form id="payForm">
+        <div class="field">
+          <label for="uName">Full Name *</label>
+          <input type="text" id="uName" placeholder="Enter your name" required />
+        </div>
+        <div class="field">
+          <label for="uEmail">Email Address *</label>
+          <input type="email" id="uEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label for="uPhone">WhatsApp / Mobile Number *</label>
+          <input type="tel" id="uPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required />
+        </div>
+        <button type="submit" class="btn" id="payBtn">Buy Now — ₹19</button>
+        <p class="note">Secured by Razorpay • UPI, Cards &amp; NetBanking</p>
+      </form>
+    </div>
+  </main>
 
-    .back-link:hover {
-      color: var(--gold-light);
-    }
+  <script src="https://checkout.razorpay.com/v1/checkout.js" async></script>
+  <script>
+    const RAZORPAY_KEY_ID = "YOUR_RAZORPAY_KEY_ID";
 
-    .container {
-      max-width: 1060px;
-      margin: 28px auto 60px;
-      padding: 0 20px;
-    }
+    const tests = {
+      "1": { id: "1", tab: "Test 1 (₹19)", badge: "FULL-LENGTH PAPER 1", title: "UPSC Principal / Vice Principal — Mock Test 1", price: 19, q: "120 MCQs", m: "300 Marks", desc: "Balanced full-length paper covering NEP 2020, CCS Conduct/CCA Rules, GFR 2017 & General Ability." },
+      "2": { id: "2", tab: "Test 2 (₹19)", badge: "FULL-LENGTH PAPER 2", title: "UPSC Principal / Vice Principal — Mock Test 2", price: 19, q: "120 MCQs", m: "300 Marks", desc: "Statement & assertion-reasoning questions across FR/SR, Leave Rules, RTE Act & Aptitude." },
+      "3": { id: "3", tab: "Test 3 (₹19)", badge: "FULL-LENGTH PAPER 3", title: "UPSC Principal / Vice Principal — Mock Test 3", price: 19, q: "120 MCQs", m: "300 Marks", desc: "School Leadership, Psychometrics, GeM Procurement, Pension Rules & Logical Reasoning." },
+      "4": { id: "4", tab: "Test 4 (₹19)", badge: "FULL-LENGTH PAPER 4", title: "UPSC Principal / Vice Principal — Mock Test 4", price: 19, q: "120 MCQs", m: "300 Marks", desc: "Tricky multi-statement drills covering POCSO, RPwD Act 2016, RTI Act, Accounting & GK." },
+      "5": { id: "5", tab: "Test 5 (₹19)", badge: "FULL-LENGTH PAPER 5", title: "UPSC Principal / Vice Principal — Mock Test 5", price: 19, q: "120 MCQs", m: "300 Marks", desc: "Final full-syllabus simulation paper with exact UPSC weightage and detailed solutions." },
+      "combo": { id: "combo", tab: "5-Test Combo (₹60)", badge: "BEST VALUE • SAVE ₹35", title: "Complete 5-Mock Test Combo (Tests 1 to 5)", price: 60, q: "600 MCQs (5 PDFs)", m: "1500 Marks", desc: "All 5 full-length papers (600 unique questions) with complete Answer Keys & Explanations." }
+    };
 
-    /* Quick Switcher Tabs */
-    .switcher {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 24px;
-    }
+    const p = new URLSearchParams(window.location.search).get("test");
+    const item = tests[p] || tests["1"];
 
-    .tab-btn {
-      text-decoration: none;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      background: var(--white);
-      color: var(--navy-mid);
-      border: 1px solid var(--border);
-      transition: all 0.2s;
-    }
+    document.getElementById("tabs").innerHTML = Object.values(tests).map(t =>
+      `<a href="mock-test.html?test=${t.id}" class="tab ${t.id === item.id ? "active" : ""}">${t.tab}</a>`
+    ).join("");
 
-    .tab-btn.active {
-      background: var(--navy-dark);
-      color: var(--gold-light);
-      border-color: var(--navy-dark);
-    }
+    document.getElementById("badge").textContent = item.badge;
+    document.getElementById("title").textContent = item.title;
+    document.getElementById("desc").textContent = item.desc;
+    document.getElementById("qCount").textContent = item.q;
+    document.getElementById("mCount").textContent = item.m;
+    document.getElementById("price").textContent = "₹" + item.price;
+    document.getElementById("payBtn").textContent = "Buy Now — ₹" + item.price;
 
-    .checkout-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 28px;
-      align-items: start;
-    }
-
-    .card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 26px;
-      box-shadow: 0 10px 28px rgba(7, 23, 54, 0.06);
-    }
-
-    .badge {
-      display: inline-block;
-      background: #EEF3FC;
-      color: var(--navy-mid);
-      font-size: 0.76rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 6px;
-      margin-bottom: 10px;
-    }
-
-    h1 {
-      font-size: 1.65rem;
-      color: var(--navy-dark);
-      line-height: 1.25;
-      margin-bottom: 12px;
-    }
-
-    .subtitle {
-      color: var(--text-muted);
-      font-size: 0.96rem;
-      margin-bottom: 20px;
-    }
-
-    .specs-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-
-    .spec-box {
-      background: var(--bg-page);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-    }
-
-    .spec-box span {
-      display: block;
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      font-weight: 700;
-    }
-
-    .spec-box strong {
-      font-size: 1rem;
-      color: var(--navy-dark);
-    }
-
-    .sub-heading {
-      font-size: 1.02rem;
-      font-weight: 800;
-      color: var(--navy-dark);
-      margin-bottom: 10px;
-    }
-
-    .section-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      font-size: 0.93rem;
-      color: var(--text-dark);
-      margin-bottom: 22px;
-    }
-
-    .section-list li::before {
-      content: "✓ ";
-      color: var(--navy-light);
-      font-weight: 900;
-    }
-
-    .blueprint-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 22px;
-      font-size: 0.88rem;
-    }
-
-    .blueprint-table th,
-    .blueprint-table td {
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .blueprint-table th {
-      background: var(--bg-page);
-      color: var(--navy-dark);
-      font-weight: 800;
-    }
-
-    .upsell-box {
-      background: #FFFDF5;
-      border: 1.5px solid var(--gold);
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 0.9rem;
-    }
-
-    .upsell-box a {
-      color: var(--navy-mid);
-      font-weight: 800;
-    }
-
-    /* Checkout Form */
-    .order-header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 14px;
-      margin-bottom: 18px;
-    }
-
-    .order-header h2 {
-      font-size: 1.2rem;
-      color: var(--navy-dark);
-    }
-
-    .price-summary {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      background: var(--bg-page);
-      padding: 14px 16px;
-      border-radius: 10px;
-      margin-bottom: 18px;
-    }
-
-    .price-summary .total-label {
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .price-summary .total-amount {
-      font-size: 1.75rem;
-      font-weight: 900;
-      color: var(--navy-dark);
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--navy-dark);
-      margin-bottom: 5px;
-    }
-
-    input {
-      width: 100%;
-      padding: 11px 13px;
-      border: 1.5px solid var(--border);
-      border-radius: 9px;
-      font-size: 0.95rem;
-      outline: none;
-    }
-
-    input:focus {
-      border-color: var(--navy-mid);
-    }
-
-    .pay-btn {
-      width: 100%;
-      padding: 15px;
-      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
-      color: var(--navy-dark);
-      border: none;
-      border-radius: 10px;
-      font-size: 1.05rem;
-      font-weight: 900;
-      cursor: pointer;
-      margin-top: 6px;
-      box-shadow: 0 8px 20px rgba(200, 150, 36, 0.28);
-      transition: transform 0.18s;
-    }
-
-    .pay-btn:hover {
-      transform: translateY(-1px);
-    }
-
-    .trust-note {
-      text-align: center;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 12px;
-    }
-
-    @media (max-width:
-    
+    document.getElementById("payForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!RAZORPAY_KEY_ID || RAZORPAY_KEY_ID === "YOUR_RAZORPAY_KEY_ID") {
+        alert("Next: Add your Razorpay Key ID to activate checkout.");
+        return;
+      }
+      if (typeof Razorpay === "undefined") {
+        alert("Payment gateway is still loading. Please check your internet and try again.");
+        return;
+      }
+      const rzp = new Razorpay({
+        key: RAZORPAY_KEY_ID,
+        amount: item.price * 100,
+        currency: "INR",
+        name: "Merit Maxx Academy",
+        description: item.title,
+        prefill: {
+          name: document.getElementById("uName").value.trim(),
+          email: document.getElementById("uEmail").value.trim(),
+          contact: document.getElementById("uPhone").value.trim()
+        },
+        theme: { color: "#071736" },
+        handler: function (res) {
+          window.location.href = "success.html?test=" + item.id + "&payment_id=" + res.razorpay_payment_id;
+        }
+      });
+      rzp.open();
+    });
+  </script>
+</body>
+</html>
