@@ -1,10 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Merit Maxx Academy | UPSC Principal &amp; Vice Principal Mock Tests</title>
-  <meta name="description" content="Full-length UPSC Principal and Vice Principal Recruitment Exam Mock Test Series by Merit Maxx Academy. Instant PDF download with detailed explanations." />
   <style>
     :root {
       --navy-dark: #071736;
@@ -18,7 +18,6 @@
       --text-muted: #52627E;
       --white: #FFFFFF;
       --border: #DCE4F2;
-      --shadow: 0 10px 30px rgba(7, 23, 54, 0.08);
     }
 
     * {
@@ -35,154 +34,90 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-dark);
-      line-height: 1.6;
+      line-height: 1.55;
     }
 
-    /* Top Bar */
     .top-bar {
       background: #040E22;
       color: var(--gold-light);
       text-align: center;
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 8px 16px;
-      letter-spacing: 0.3px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 14px;
       border-bottom: 1px solid rgba(229, 181, 67, 0.25);
     }
 
-    /* Navbar */
     header {
       background: var(--navy-dark);
       position: sticky;
       top: 0;
       z-index: 100;
-      border-bottom: 1px solid rgba(229, 181, 67, 0.2);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18);
+      border-bottom: 2px solid var(--gold);
     }
 
     .nav-container {
-      max-width: 1180px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 12px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
     }
 
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-    }
-
-    .brand-icon {
-      width: 42px;
-      height: 42px;
-      background: linear-gradient(135deg, var(--gold), var(--gold-light));
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.1;
-    }
-
-    .brand-name {
       color: var(--white);
-      font-size: 1.25rem;
-      font-weight: 900;
-      letter-spacing: 1px;
-    }
-
-    .brand-sub {
-      color: var(--gold);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 3.5px;
-      text-transform: uppercase;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-
-    .nav-links a {
-      color: #D6E1F5;
       text-decoration: none;
-      font-size: 0.95rem;
-      font-weight: 600;
-      transition: color 0.2s;
+      font-weight: 900;
+      font-size: 1.15rem;
+      letter-spacing: 0.8px;
     }
 
-    .nav-links a:hover {
+    .brand span {
       color: var(--gold-light);
     }
 
-    .nav-cta {
+    .nav-buy {
       background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
-      color: var(--navy-dark) !important;
-      padding: 9px 18px;
+      color: var(--navy-dark);
+      text-decoration: none;
+      padding: 8px 16px;
       border-radius: 8px;
-      font-weight: 800 !important;
-      font-size: 0.9rem !important;
-      box-shadow: 0 4px 12px rgba(229, 181, 67, 0.3);
+      font-weight: 900;
+      font-size: 0.88rem;
     }
 
-    /* Hero Section */
     .hero {
-      background: radial-gradient(circle at top right, #163E82 0%, var(--navy-dark) 65%);
+      background: radial-gradient(circle at top right, #163E82 0%, var(--navy-dark) 70%);
       color: var(--white);
-      padding: 68px 20px 76px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold-dark));
+      padding: 42px 18px 48px;
+      text-align: center;
+      border-bottom: 3px solid var(--gold);
     }
 
     .hero-inner {
-      max-width: 1180px;
+      max-width: 780px;
       margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 40px;
-      align-items: center;
     }
 
     .hero-badge {
       display: inline-block;
-      background: rgba(229, 181, 67, 0.14);
-      border: 1px solid rgba(229, 181, 67, 0.45);
+      background: rgba(229, 181, 67, 0.16);
+      border: 1px solid rgba(229, 181, 67, 0.5);
       color: var(--gold-light);
-      padding: 6px 14px;
+      padding: 5px 14px;
       border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      margin-bottom: 18px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      margin-bottom: 14px;
     }
 
     .hero h1 {
-      font-size: 2.65rem;
+      font-size: 2rem;
       font-weight: 900;
-      line-height: 1.18;
-      margin-bottom: 18px;
+      line-height: 1.2;
+      margin-bottom: 12px;
     }
 
     .hero h1 span {
@@ -191,617 +126,406 @@
 
     .hero p {
       color: #CBD8F0;
-      font-size: 1.08rem;
-      max-width: 600px;
-      margin-bottom: 28px;
+      font-size: 0.98rem;
+      margin-bottom: 22px;
     }
 
-    .hero-actions {
+    .hero-btns {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 34px;
-    }
-
-    .btn-primary {
-      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
-      color: var(--navy-dark);
-      text-decoration: none;
-      font-weight: 800;
-      padding: 14px 28px;
-      border-radius: 10px;
-      font-size: 1rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 8px 22px rgba(229, 181, 67, 0.32);
-      transition: transform 0.2s;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-    }
-
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--white);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      text-decoration: none;
-      font-weight: 700;
-      padding: 14px 24px;
-      border-radius: 10px;
-      font-size: 1rem;
-      transition: background 0.2s;
-    }
-
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.15);
-    }
-
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      max-width: 540px;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-      padding-top: 22px;
-    }
-
-    .stat-item strong {
-      display: block;
-      font-size: 1.4rem;
-      font-weight: 900;
-      color: var(--gold-light);
-    }
-
-    .stat-item span {
-      font-size: 0.85rem;
-      color: #B8C8E6;
-    }
-
-    .hero-card {
-      background: rgba(6, 19, 43, 0.85);
-      border: 1.5px solid rgba(229, 181, 67, 0.45);
-      border-radius: 18px;
-      padding: 28px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
-    }
-
-    .hero-card h3 {
-      color: var(--gold-light);
-      font-size: 1.2rem;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .hero-card ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
+      justify-content: center;
       gap: 12px;
     }
 
-    .hero-card li {
-      color: #E2EAFB;
-      font-size: 0.95rem;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .check {
-      color: var(--gold-light);
+    .btn-gold {
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+      color: var(--navy-dark);
+      text-decoration: none;
       font-weight: 900;
+      padding: 13px 24px;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      box-shadow: 0 6px 18px rgba(229, 181, 67, 0.3);
     }
 
-    /* Section Containers */
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-size: 0.98rem;
+    }
+
     .section {
-      max-width: 1180px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 68px 20px;
+      padding: 46px 18px;
     }
 
     .section-header {
       text-align: center;
-      max-width: 680px;
-      margin: 0 auto 44px;
-    }
-
-    .section-tag {
-      color: var(--navy-light);
-      font-weight: 800;
-      font-size: 0.82rem;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-      display: block;
+      margin-bottom: 32px;
     }
 
     .section-header h2 {
-      font-size: 2.1rem;
+      font-size: 1.75rem;
       font-weight: 900;
       color: var(--navy-dark);
-      margin-bottom: 10px;
+      margin-bottom: 6px;
     }
 
     .section-header p {
       color: var(--text-muted);
-      font-size: 1.02rem;
+      font-size: 0.96rem;
     }
 
-    /* Product Cards Grid */
     .products-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 28px;
+      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+      gap: 24px;
     }
 
-    .product-card {
+    .card {
       background: var(--white);
       border: 1px solid var(--border);
       border-radius: 16px;
       overflow: hidden;
-      box-shadow: var(--shadow);
+      box-shadow: 0 10px 26px rgba(7, 23, 54, 0.07);
       display: flex;
       flex-direction: column;
-      transition: transform 0.22s, box-shadow 0.22s;
     }
 
-    .product-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 18px 38px rgba(7, 23, 54, 0.14);
+    .card.featured {
+      border: 2.5px solid var(--gold-dark);
+      box-shadow: 0 14px 34px rgba(200, 150, 36, 0.2);
     }
 
-    .thumb-wrap {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      background: var(--navy-dark);
-      position: relative;
-      overflow: hidden;
+    .card-banner {
+      background: linear-gradient(135deg, #071736 0%, #0F3068 100%);
+      padding: 22px 18px;
+      text-align: center;
+      border-bottom: 3px solid var(--gold);
     }
 
-    .thumb-wrap svg {
-      width: 100%;
-      height: 100%;
-      display: block;
+    .banner-brand {
+      color: var(--gold-light);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+    }
+
+    .banner-exam {
+      color: var(--white);
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .banner-pill {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+      color: var(--navy-dark);
+      font-weight: 900;
+      font-size: 1.05rem;
+      padding: 6px 18px;
+      border-radius: 8px;
+      letter-spacing: 0.5px;
     }
 
     .card-body {
-      padding: 22px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       flex-grow: 1;
     }
 
-    .card-badge {
+    .card-tag {
       display: inline-block;
       align-self: flex-start;
       background: #EEF3FC;
       color: var(--navy-mid);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 800;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
+    }
+
+    .card.featured .card-tag {
+      background: #FFF3D1;
+      color: #8A5D00;
     }
 
     .card-title {
-      font-size: 1.22rem;
+      font-size: 1.15rem;
       font-weight: 800;
       color: var(--navy-dark);
       margin-bottom: 10px;
-      line-height: 1.3;
     }
 
-    .card-features {
+    .card-list {
       list-style: none;
-      margin-bottom: 20px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      font-size: 0.9rem;
-      color: var(--text-muted);
+      gap: 6px;
+      margin-bottom: 18px;
       flex-grow: 1;
     }
 
-    .card-features li::before {
+    .card-list li::before {
       content: "✓ ";
       color: var(--navy-light);
       font-weight: 900;
     }
 
-    .price-row {
+    .price-box {
       display: flex;
       align-items: baseline;
       gap: 10px;
-      padding-top: 14px;
+      padding-top: 12px;
       border-top: 1px solid var(--border);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .price-now {
-      font-size: 1.65rem;
+      font-size: 1.6rem;
       font-weight: 900;
       color: var(--navy-dark);
     }
 
     .price-old {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       color: #8A99B5;
       text-decoration: line-through;
     }
 
-    .price-off {
+    .price-save {
       background: #E6F7ED;
       color: #137333;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 800;
       padding: 3px 8px;
       border-radius: 5px;
     }
 
-    .card-actions {
-      display: grid;
-      grid-template-columns: 1fr 1.3fr;
-      gap: 10px;
-    }
-
-    .btn-outline {
+    .buy-now-btn {
+      display: block;
+      width: 100%;
       text-align: center;
       text-decoration: none;
-      padding: 11px 12px;
-      border: 1.5px solid var(--navy-mid);
-      color: var(--navy-mid);
-      font-weight: 700;
-      font-size: 0.9rem;
-      border-radius: 9px;
-      transition: background 0.2s, color 0.2s;
-    }
-
-    .btn-outline:hover {
-      background: var(--navy-mid);
-      color: var(--white);
-    }
-
-    .btn-buy {
-      text-align: center;
-      text-decoration: none;
-      padding: 11px 14px;
-      background: linear-gradient(90deg, var(--navy-dark), var(--navy-mid));
-      color: var(--gold-light);
-      font-weight: 800;
-      font-size: 0.92rem;
-      border-radius: 9px;
-      border: 1px solid var(--navy-dark);
-      transition: opacity 0.2s;
-    }
-
-    .btn-buy:hover {
-      opacity: 0.92;
-    }
-
-    /* Syllabus Section */
-    .syllabus-bg {
-      background: var(--white);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .syllabus-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 22px;
-    }
-
-    .syllabus-card {
-      background: var(--bg-page);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--gold-dark);
-      border-radius: 12px;
-      padding: 22px;
-    }
-
-    .syllabus-card h3 {
-      font-size: 1.08rem;
-      color: var(--navy-dark);
-      margin-bottom: 8px;
-      font-weight: 800;
-    }
-
-    .syllabus-card p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    /* How It Works */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 24px;
-    }
-
-    .step-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 26px;
-      text-align: center;
-      box-shadow: var(--shadow);
-    }
-
-    .step-num {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--navy-dark);
-      color: var(--gold-light);
+      padding: 13px 16px;
+      border-radius: 10px;
       font-weight: 900;
-      font-size: 1.15rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 14px;
-      border: 2px solid var(--gold);
-    }
-
-    .step-card h3 {
-      font-size: 1.1rem;
-      margin-bottom: 8px;
+      font-size: 1rem;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
       color: var(--navy-dark);
+      box-shadow: 0 6px 16px rgba(200, 150, 36, 0.25);
     }
 
-    .step-card p {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-    }
-
-    /* FAQ */
-    .faq-list {
-      max-width: 800px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    details {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px 22px;
-      box-shadow: 0 4px 14px rgba(7, 23, 54, 0.04);
-    }
-
-    summary {
-      font-weight: 800;
-      color: var(--navy-dark);
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 1.02rem;
-    }
-
-    summary::after {
-      content: "+";
-      font-size: 1.4rem;
-      color: var(--navy-light);
-      font-weight: 700;
-    }
-
-    details[open] summary::after {
-      content: "−";
-    }
-
-    details p {
-      margin-top: 12px;
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      border-top: 1px solid var(--border);
-      padding-top: 12px;
-    }
-
-    /* Footer */
     footer {
       background: var(--navy-dark);
       color: #CBD8F0;
-      padding: 50px 20px 28px;
-      border-top: 3px solid var(--gold);
-    }
-
-    .footer-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr;
-      gap: 32px;
-      padding-bottom: 32px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .footer-col h4 {
-      color: var(--gold-light);
-      font-size: 1rem;
-      margin-bottom: 14px;
-      font-weight: 800;
-    }
-
-    .footer-col p,
-    .footer-col li {
-      font-size: 0.9rem;
-      color: #B8C8E6;
-    }
-
-    .footer-col ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .footer-col a {
-      color: #B8C8E6;
-      text-decoration: none;
-    }
-
-    .footer-col a:hover {
-      color: var(--gold-light);
-    }
-
-    .footer-bottom {
-      max-width: 1180px;
-      margin: 22px auto 0;
       text-align: center;
-      font-size: 0.84rem;
-      color: #8EA3C7;
+      padding: 32px 18px;
+      border-top: 3px solid var(--gold);
+      font-size: 0.88rem;
     }
 
-    /* Responsive */
-    @media (max-width: 860px) {
-      .hero-inner {
-        grid-template-columns: 1fr;
-      }
-      .hero h1 {
-        font-size: 2.05rem;
-      }
-      .nav-links a:not(.nav-cta) {
-        display: none;
-      }
-      .footer-inner {
-        grid-template-columns: 1fr;
-      }
+    footer p {
+      margin-bottom: 6px;
     }
   </style>
 </head>
 <body>
 
   <div class="top-bar">
-    UPSC Principal / Vice Principal Mock Test Series — Instant PDF Download with Answer Key &amp; Explanations
+    UPSC Principal / Vice Principal Mock Tests — ₹19 Each | Complete 5-Test Combo at ₹60
   </div>
 
-  <!-- Navigation -->
   <header>
     <div class="nav-container">
-      <a href="index.html" class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M12 3L1 9L12 15L21 10.09V17H23V9L12 3Z" fill="#071736"/>
-            <path d="M5 13.18V17.18L12 21L19 17.18V13.18L12 17L5 13.18Z" fill="#071736"/>
-          </svg>
-        </div>
-        <div class="brand-text">
-          <span class="brand-name">MERIT MAXX</span>
-          <span class="brand-sub">Academy</span>
-        </div>
-      </a>
-
-      <nav class="nav-links">
-        <a href="#mock-tests">Mock Tests</a>
-        <a href="#syllabus">Exam Coverage</a>
-        <a href="#how-it-works">How It Works</a>
-        <a href="#faq">FAQ</a>
-        <a href="#mock-tests" class="nav-cta">View Tests (₹29)</a>
-      </nav>
+      <a href="index.html" class="brand">MERIT MAXX <span>ACADEMY</span></a>
+      <a href="#store" class="nav-buy">Buy Now</a>
     </div>
   </header>
 
-  <!-- Hero -->
   <section class="hero">
     <div class="hero-inner">
-      <div>
-        <span class="hero-badge">UPSC PRINCIPAL / VICE PRINCIPAL RECRUITMENT</span>
-        <h1>Practice Smarter with <span>UPSC-Pattern</span> Full-Length Mock Tests</h1>
-        <p>
-          Designed specifically for aspiring Principals and Vice Principals. Evaluate your preparation across Educational Policy, Service Rules, Financial Administration, and General Ability—with instant downloadable PDFs.
-        </p>
-        <div class="hero-actions">
-          <a href="#mock-tests" class="btn-primary">Browse Mock Tests — ₹29</a>
-          <a href="#syllabus" class="btn-secondary">Check Syllabus Weightage</a>
-        </div>
-        <div class="hero-stats">
-          <div class="stat-item">
-            <strong>120 MCQs</strong>
-            <span>Per Full-Length Paper</span>
-          </div>
-          <div class="stat-item">
-            <strong>300 Marks</strong>
-            <span>Exact Exam Pattern</span>
-          </div>
-          <div class="stat-item">
-            <strong>Instant PDF</strong>
-            <span>Paper + Explanations</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-card">
-        <h3>What You Get in Every Mock Test</h3>
-        <ul>
-          <li><span class="check">✓</span><span><strong>120 Exam-Standard Questions:</strong> Statement-based, assertion-reasoning, and analytical MCQs.</span></li>
-          <li><span class="check">✓</span><span><strong>Complete Syllabus Coverage:</strong> NEP 2020, CCS Rules, FR/SR, GFR 2017, Reasoning, Quant &amp; Language.</span></li>
-          <li><span class="check">✓</span><span><strong>Detailed Answer Key &amp; Notes:</strong> Clear explanations for every question to fix weak areas fast.</span></li>
-          <li><span class="check">✓</span><span><strong>Printable &amp; Mobile-Friendly PDF:</strong> Download immediately after payment and revise offline anytime.</span></li>
-        </ul>
+      <span class="hero-badge">UPSC PRINCIPAL / VICE PRINCIPAL EXAM</span>
+      <h1>Full-Length <span>UPSC-Pattern</span> Mock Test Series</h1>
+      <p>120 MCQs per paper with complete Answer Key &amp; Detailed Explanations. Instant PDF download immediately after payment.</p>
+      <div class="hero-btns">
+        <a href="mock-test.html?test=combo" class="btn-gold">Buy 5-Test Combo — ₹60</a>
+        <a href="#store" class="btn-ghost">Buy Single Test — ₹19</a>
       </div>
     </div>
   </section>
 
-  <!-- Mock Test Store Catalog -->
-  <section class="section" id="mock-tests">
+  <main class="section" id="store">
     <div class="section-header">
-      <span class="section-tag">Digital Test Series Store</span>
-      <h2>UPSC Principal / Vice Principal Mock Tests</h2>
-      <p>Select a full-length mock test below. Each test includes 120 questions, answer key, and detailed explanations in downloadable PDF format.</p>
+      <h2>Choose Your Mock Test</h2>
+      <p>Tap <strong>Buy Now</strong> on any test below to view details and proceed to checkout.</p>
     </div>
 
-    <div class="products-grid" id="productGrid"></div>
-  </section>
+    <div class="products-grid">
 
-  <!-- Syllabus Coverage -->
-  <section class="syllabus-bg" id="syllabus">
-    <div class="section">
-      <div class="section-header">
-        <span class="section-tag">Structured Blueprint</span>
-        <h2>Complete Exam Syllabus Coverage</h2>
-        <p>Every mock test mirrors the official UPSC Principal / Vice Principal recruitment test structure.</p>
-      </div>
+      <!-- Complete 5-Test Combo -->
+      <article class="card featured">
+        <div class="card-banner">
+          <div class="banner-brand">MERIT MAXX ACADEMY</div>
+          <div class="banner-exam">UPSC Principal / Vice Principal</div>
+          <div class="banner-pill">COMPLETE 5-TEST COMBO</div>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">BEST VALUE • SAVE ₹35</span>
+          <h3 class="card-title">Complete 5-Mock Test Combo (Tests 1 to 5)</h3>
+          <ul class="card-list">
+            <li>All 5 Full-Length Papers (600 Unique MCQs)</li>
+            <li>Covers NEP 2020, CCS Rules, FR/SR, GFR 2017 &amp; Aptitude</li>
+            <li>Complete Answer Keys &amp; Explanations (5 PDFs)</li>
+          </ul>
+          <div class="price-box">
+            <span class="price-now">₹60</span>
+            <span class="price-old">₹95</span>
+            <span class="price-save">ALL 5 PDFs</span>
+          </div>
+          <a href="mock-test.html?test=combo" class="buy-now-btn">Buy Now — ₹60</a>
+        </div>
+      </article>
 
-      <div class="syllabus-grid">
-        <div class="syllabus-card">
-          <h3>1. Educational Policy &amp; Measurement</h3>
-          <p>NEP 2020, NCF, RTE Act 2009, POCSO, RPwD Act, Inclusive Education, Pedagogy, and Psychometric Evaluation.</p>
+      <!-- Mock Test 1 -->
+      <article class="card">
+        <div class="card-banner">
+          <div class="banner-brand">MERIT MAXX ACADEMY</div>
+          <div class="banner-exam">UPSC Principal / Vice Principal</div>
+          <div class="banner-pill">MOCK TEST 1</div>
         </div>
-        <div class="syllabus-card">
-          <h3>2. Office Procedure &amp; Service Rules</h3>
-          <p>CCS (Conduct) Rules 1964, CCA Rules 1965, FR/SR, Leave Rules 1972, Pension/NPS, LTC, Medical &amp; RTI Act.</p>
+        <div class="card-body">
+          <span class="card-tag">FULL-LENGTH PAPER 1</span>
+          <h3 class="card-title">UPSC Principal / Vice Principal — Mock Test 1</h3>
+          <ul class="card-list">
+            <li>120 UPSC-Pattern Questions | 300 Marks</li>
+            <li>Includes Answer Key &amp; Step-by-Step Explanations</li>
+            <li>Instant Downloadable PDF</li>
+          </ul>
+          <div class="price-box">
+            <span class="price-now">₹19</span>
+            <span class="price-old">₹99</span>
+            <span class="price-save">81% OFF</span>
+          </div>
+          <a href="mock-test.html?test=1" class="buy-now-btn">Buy Now — ₹19</a>
         </div>
-        <div class="syllabus-card">
-          <h3>3. Financial Administration</h3>
-          <p>General Financial Rules (GFR 2017), GeM Procurement, School Budgeting, Accounting, and Audit Procedures.</p>
+      </article>
+
+      <!-- Mock Test 2 -->
+      <article class="card">
+        <div class="card-banner">
+          <div class="banner-brand">MERIT MAXX ACADEMY</div>
+          <div class="banner-exam">UPSC Principal / Vice Principal</div>
+          <div class="banner-pill">MOCK TEST 2</div>
         </div>
-        <div class="syllabus-card">
-          <h3>4. General Ability &amp; Language</h3>
-          <p>Logical Reasoning, Quantitative Aptitude, Data Interpretation, Current Affairs, and General English / Hindi.</p>
+        <div class="card-body">
+          <span class="card-tag">FULL-LENGTH PAPER 2</span>
+          <h3 class="card-title">UPSC Principal / Vice Principal — Mock Test 2</h3>
+          <ul class="card-list">
+            <li>120 Fresh Questions | 300 Marks</li>
+            <li>Statement &amp; Assertion-Reasoning Focus</li>
+            <li>Instant Downloadable PDF + Solutions</li>
+          </ul>
+          <div class="price-box">
+            <span class="price-now">₹19</span>
+            <span class="price-old">₹99</span>
+            <span class="price-save">81% OFF</span>
+          </div>
+          <a href="mock-test.html?test=2" class="buy-now-btn">Buy Now — ₹19</a>
         </div>
-      </div>
+      </article>
+
+      <!-- Mock Test 3 -->
+      <article class="card">
+        <div class="card-banner">
+          <div class="banner-brand">MERIT MAXX ACADEMY</div>
+          <div class="banner-exam">UPSC Principal / Vice Principal</div>
+          <div class="banner-pill">MOCK TEST 3</div>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">FULL-LENGTH PAPER 3</span>
+          <h3 class="card-title">UPSC Principal / Vice Principal — Mock Test 3</h3>
+          <ul class="card-list">
+            <li>120 Fresh Questions | 300 Marks</li>
+            <li>School Leadership, GeM, Pension &amp; Reasoning</li>
+            <li>Instant Downloadable PDF + Solutions</li>
+          </ul>
+          <div class="price-box">
+            <span class="price-now">₹19</span>
+            <span class="price-old">₹99</span>
+            <span class="price-save">81% OFF</span>
+          </div>
+          <a href="mock-test.html?test=3" class="buy-now-btn">Buy Now — ₹19</a>
+        </div>
+      </article>
+
+      <!-- Mock Test 4 -->
+      <article class="card">
+        <div class="card-banner">
+          <div class="banner-brand">MERIT MAXX ACADEMY</div>
+          <div class="banner-exam">UPSC Principal / Vice Principal</div>
+          <div class="banner-pill">MOCK TEST 4</div>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">FULL-LENGTH PAPER 4</span>
+          <h3 class="card-title">UPSC Principal / Vice Principal — Mock Test 4</h3>
+          <ul class="card-list">
+            <li>120 Fresh Questions | 300 Marks</li>
+            <li>POCSO, RPwD, RTI Act, Accounting &amp; GK</li>
+            <li>Instant Downloadable PDF + Solutions</li>
+          </ul>
+          <div class="price-box">
+            <span class="price-now">₹19</span>
+            <span class="price-old">₹99</span>
+            <span class="price-save">81% OFF</span>
+          </div>
+          <a href="mock-test.html?test=4" class="buy-now-btn">Buy Now — ₹19</a>
+        </div>
+      </article>
+
+      <!-- Mock Test 5 -->
+      <article class="card">
+        <div class="card-banner">
+          <div class="banner-brand">MERIT MAXX ACADEMY</div>
+          <div class="banner-exam">UPSC Principal / Vice Principal</div>
+          <div class="banner-pill">MOCK TEST 5</div>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">FULL-LENGTH PAPER 5</span>
+          <h3 class="card-title">UPSC Principal / Vice Principal — Mock Test 5</h3>
+          <ul class="card-list">
+            <li>120 Fresh Questions | 300 Marks</li>
+            <li>Final Full-Syllabus Revision Simulation</li>
+            <li>Instant Downloadable PDF + Solutions</li>
+          </ul>
+          <div class="price-box">
+            <span class="price-now">₹19</span>
+            <span class="price-old">₹99</span>
+            <span class="price-save">81% OFF</span>
+          </div>
+          <a href="mock-test.html?test=5" class="buy-now-btn">Buy Now — ₹19</a>
+        </div>
+      </article>
+
     </div>
-  </section>
+  </main>
 
-  <!-- How It Works -->
-  <section class="section" id="how-it-works">
-    <div class="section-header">
-      <span class="section-tag">Fast &amp; Simple</span>
-      <h2>How Instant PDF Delivery Works</h2>
-      <p>Get your mock test PDF in under 60 seconds.</p>
-    </div>
+  <footer>
+    <p><strong>MERIT MAXX ACADEMY</strong> — Digital Educational Products</p>
+    <p>Support: support@meritmaxxacademy.in | Digital PDFs are non-refundable once delivered.</p>
+  </footer>
 
-    <div class="steps-grid">
-      <div class="step-card">
-        <div class="step-num">1</div>
-        <h3>Choose Your Mock Test</h3>
-        <p>Click <strong>Buy Now</strong> on Mock Test 1, 2, 3, 4, or 5 to review test details and proceed to checkout.</p>
-      </div>
-      <div class="step-card
+</body>
+</html>
