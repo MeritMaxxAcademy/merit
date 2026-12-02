@@ -23,7 +23,8 @@
     .dl-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
     .btn { display: block; width: 100%; text-decoration: none; padding: 14px 16px; border-radius: 10px; background: linear-gradient(90deg, #C89624, #F5CE67); color: #071736; font-size: 0.98rem; font-weight: 900; }
     .back { display: inline-block; margin-top: 6px; color: #0F3068; font-weight: 700; text-decoration: none; font-size: 0.9rem; }
-    .note { margin-top: 18px; padding-top: 14px; border-top: 1px solid #DCE4F2; font-size: 0.8rem; color: #52627E; }
+    .note { margin-top: 18px; padding-top: 14px; border-top: 1px solid #DCE4F2; font-size: 0.82rem; color: #52627E; }
+    .note a { color: #0F3068; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -65,6 +66,7 @@
         <h1>Payment Verification Required</h1>
         <p class="sub">No active payment found. Please select a mock test from our store to purchase.</p>
         <a href="index.html" class="btn">Go to Mock Test Store</a>
+        <p class="note">Already paid? Email your Payment ID to <a href="mailto:Dg19ninety7@gmail.com">Dg19ninety7@gmail.com</a>.</p>
       `;
     } else {
       const list = id === "combo" ? Object.values(pdfs) : [pdfs[id]];
@@ -80,7 +82,7 @@
         </div>
         <div class="dl-list">${btns}</div>
         <a href="index.html" class="back">&larr; Back to Merit Maxx Academy</a>
-        <p class="note">Save a screenshot of your Payment ID. Need help? Email <strong>support@meritmaxxacademy.in</strong>.</p>
+        <p class="note">Save a screenshot of your Payment ID. Need help? Email <a href="mailto:Dg19ninety7@gmail.com">Dg19ninety7@gmail.com</a>.</p>
       `;
     }
   </script>
