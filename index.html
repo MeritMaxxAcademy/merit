@@ -231,12 +231,12 @@
           mocks: {
             label: "Mock Tests",
             heading: "UPSC Principal / VP Full-Length Mock Tests",
-            desc: "5/10 full-length papers (120 UPSC-pattern MCQs each) covering NEP 2020, CCS Rules, FR/SR, GFR 2017 & Aptitude with answer keys. ₹19 Single | ₹60/₹100 Combo.",
+            desc: "10 full-length papers (120 UPSC-pattern MCQs each) covering NEP 2020, CCS Rules, FR/SR, GFR 2017 & Aptitude with answer keys. ₹19 Single | ₹60 (5-Combo) | ₹100 (10-Combo).",
             btnText: "Open Mock Tests →",
             url: "upsc-principal.html",
             live: true
           },
-                    notes: {
+          notes: {
             label: "Notes",
             heading: "UPSC Principal / VP Quick Revision & Detailed Topic Notes",
             desc: "Quick Revision Notes (English & Hindi at ₹29 each) + 8 Bilingual Syllabus Topic Detailed Notes (₹19 each) & All-8-Topics Combo (₹100).",
@@ -244,7 +244,6 @@
             url: "upsc-principal-notes.html",
             live: true
           },
-          
           pyq: {
             label: "Previous Years Papers",
             heading: "UPSC Principal / VP Previous Years Papers",
@@ -256,17 +255,15 @@
         }
       },
       {
-        id: "emrs-kvs-nvs",
-            {
         id: "up-tgt-pgt",
         featured: false,
-        badge: "Coming Soon",
+        badge: "Live Now",
         title: "UP TGT / PGT EXAM",
         tabs: {
           mocks: {
             label: "Mock Tests",
             heading: "UP TGT / PGT Full-Length Mock Tests",
-            desc: "Exam-pattern practice papers (125 MCQs each) tailored to Uttar Pradesh TGT & PGT recruitment with answer keys.",
+            desc: "Bilingual UP TGT & UP PGT Mathematics mock tests (₹19 Single | ₹60 5-Combo | ₹100 10-Combo) with detailed explanations.",
             btnText: "Open Mock Tests →",
             url: "up-tgt-pgt-mocks.html",
             live: true
@@ -275,7 +272,7 @@
             label: "Notes",
             heading: "UP TGT / PGT Subject & Revision Notes",
             desc: "Concise, high-yield topic-wise notes and formula capsules for quick revision.",
-            btnText: "Open Notes →",
+            btnText: "Notes Launching Soon",
             url: "up-tgt-pgt-notes.html",
             live: false
           },
@@ -283,13 +280,12 @@
             label: "Previous Years Papers",
             heading: "UP TGT / PGT Previous Years Papers",
             desc: "Solved past question papers for UP TGT and PGT recruitment examinations.",
-            btnText: "Open Previous Papers→",
+            btnText: "Open Previous Papers →",
             url: "up-tgt-pgt-pyq.html",
             live: true
           }
         }
       },
-      
       {
         id: "dsssb",
         featured: false,
@@ -442,7 +438,7 @@
         <div>
           <div class="card-top">
             <h2 class="course-title">${course.title}</h2>
-            <span class="status-pill ${course.featured ? "" : "soon"}">${course.badge}</span>
+            <span class="status-pill ${course.badge === "Live Now" ? "" : "soon"}">${course.badge}</span>
           </div>
           <div class="tabs" role="tablist">
             <button type="button" class="tab-btn active" data-tab="mocks">Mock Tests</button>
