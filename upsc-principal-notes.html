@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <base href="https://meritmaxxacademy.github.io/merit/" />
+  <title>MERITMAXX ACADEMY | UPSC Principal &amp; Vice Principal Notes</title>
+  <style>
+    :root {
+      --navy-dark: #071736;
+      --navy-mid: #0F3068;
+      --navy-light: #18428A;
+      --gold: #E5B543;
+      --gold-light: #F5CE67;
+      --gold-dark: #C89624;
+      --bg-page: #F4F7FC;
+      --text-dark: #0F1D36;
+      --text-muted: #52627E;
+      --white: #FFFFFF;
+      --border: #DCE4F2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      line-height: 1.55;
+    }
+
+    .top-bar {
+      background: #040E22;
+      color: var(--gold-light);
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-bottom: 1px solid rgba(229, 181, 67, 0.25);
+    }
+
+    header {
+      background: var(--navy-dark);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 1.15rem;
+      letter-spacing: 0.8px;
+    }
+
+    .brand span { color: var(--gold-light); }
+
+    .nav-buy {
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+      color: var(--navy-dark);
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 900;
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+
+    .hero {
+      background: radial-gradient(circle at top right, #163E82 0%, var(--navy-dark) 70%);
+      color: var(--white);
+      padding: 42px 18px 48px;
+      text-align: center;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .hero-inner { max-width: 780px; margin: 0 auto; }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(229, 181, 67, 0.16);
+      border: 1px solid rgba(229, 181, 67, 0.5);
+      color: var(--gold-light);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 { font-size: 2rem; font-weight: 900; line-height: 1.2; margin-bottom: 12px; }
+    .hero h1 span { color: var(--gold-light); }
+    .hero p { color: #CBD8F0; font-size: 0.98rem; margin-bottom: 22px; }
+
+    .hero-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+    .btn-gold {
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+      color: var(--navy-dark);
+      text-decoration: none;
+      font-weight: 900;
+      padding: 13px 24px;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      box-shadow: 0 6px 18px rgba(229, 181, 67, 0.3);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-size: 0.98rem;
+    }
+
+    .section { max-width: 1140px; margin: 0 auto; padding: 46px 18px; }
+    .section-header { text-align: center; margin-bottom: 32px; }
+    .section-header h2 { font-size: 1.75rem; font-weight: 900; color: var(--navy-dark); margin-bottom: 6px; }
+    .section-header p { color: var(--text-muted); font-size: 0.96rem; }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(7, 23, 54, 0.07);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card.featured {
+      border: 2.5px solid var(--gold-dark);
+      box-shadow: 0 14px 34px rgba(200, 150, 36, 0.2);
+    }
+
+    .card-banner {
+      background: linear-gradient(135deg, #071736 0%, #0F3068 100%);
+      padding: 22px 18px;
+      text-align: center;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .banner-brand { color: var(--gold-light); font-size: 0.72rem; font-weight: 800; letter-spacing: 2px; margin-bottom: 6px; }
+    .banner-exam { color: var(--white); font-size: 1.05rem; font-weight: 800; margin-bottom: 12px; }
+    .banner-pill {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+      color: var(--navy-dark);
+      font-weight: 900;
+      font-size: 1rem;
+      padding: 6px 16px;
+      border-radius: 8px;
+      letter-spacing: 0.4px;
+    }
+
+    .card-body { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; }
+
+    .card-tag {
+      display: inline-block;
+      align-self: flex-start;
+      background: #EEF3FC;
+      color: var(--navy-mid);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .card.featured .card-tag { background: #FFF3D1; color: #8A5D00; }
+    .card-title { font-size: 1.12rem; font-weight: 800; color: var(--navy-dark); margin-bottom: 10px; }
+
+    .card-list {
+      list-style: none;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 18px;
+      flex-grow: 1;
+    }
+
+    .card-list li::before { content: "✓ "; color: var(--navy-light); font-weight: 900; }
+
+    .price-box {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .price-now { font-size: 1.6rem; font-weight: 900; color: var(--navy-dark); }
+    .price-old { font-size: 0.92rem; color: #8A99B5; text-decoration: line-through; }
+    .price-save { background: #E6F7ED; color: #137333; font-size: 0.74rem; font-weight: 800; padding: 3px 8px; border-radius: 5px; }
+
+    .buy-now-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-weight: 900;
+      font-size: 1rem;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+      color: var(--navy-dark);
+      box-shadow: 0 6px 16px rgba(200, 150, 36, 0.25);
+    }
+
+    footer {
+      background: var(--navy-dark);
+      color: #CBD8F0;
+      text-align: center;
+      padding: 32px 18px;
+      border-top: 3px solid var(--gold);
+      font-size: 0.88rem;
+    }
+
+    footer p { margin-bottom: 6px; }
+    footer a { color: var(--gold-light); font-weight: 700; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    UPSC Principal / Vice Principal Notes — Quick Revision ₹29 | Topic Detailed Notes ₹19 (Bilingual) | All 8 Topics Combo ₹100
+  </div>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">MERITMAXX <span>ACADEMY</span></a>
+      <a href="notes-checkout.html?note=combo8" class="nav-buy">All 8 Topics ₹100</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="hero-badge">UPSC PRINCIPAL / VICE PRINCIPAL STUDY NOTES</span>
+      <h1>Quick Revision &amp; <span>Syllabus-Wise Detailed</span> Notes</h1>
+      <p>Crisp exam-focused PDFs covering all 8 official UPSC Principal &amp; Vice Principal syllabus units. Instant PDF download immediately after payment.</p>
+      <div class="hero-btns">
+        <a href="notes-checkout.html?note=combo8" class="btn-gold">All 8 Topics Combo — ₹100</a>
+        <a href="#store" class="btn-ghost">Browse All 11 Notes PDFs</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="section" id="store">
+    <div class="section-header">
+      <h2>Choose Your Study Notes</h2>
+      <p>Tap <strong>Buy Now</strong> on Quick Revision Notes, any individual Bilingual Topic Note, or the All-Topics Combo.</p>
+    </div>
+
+    <div class="products-grid">
+
+      <!-- 1. Quick Revision Notes (English) -->
+      <article class="card">
+        <div class="card-banner">
+          <div class="banner-brand">MERITMAXX ACADEMY</div>
+          <div class="banner-exam">UPSC Principal / Vice Principal</div>
+          <div class="banner-pill">1. QUICK REVISION (ENGLISH)</div>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">ENGLISH MEDIUM • LAST-MINUTE CAPSULE</span>
+          <h3 class="card-title">1. Quick Revision Notes — English Medium</h3>
+          <ul class="card-list">
+            <li>Complete Syllabus High-Yield Summary in English</li>
+            <li>Key Rules, Dates, Committees &amp; Statutory Tables</li>
+            <li>Instant Downloadable PDF</li>
+          </ul>
+          <div class="price-box">
+            <span class="price-now">₹29</span>
+            <span class="price-old">₹50</span>
+            <span class="price-save">42% OFF</span>
+          </div>
+          <a href="notes-checkout.html?note=qr-en" class="buy-now-btn">Buy Now — ₹29</a>
+        </div>
+      </article>
+
+      <!-- 2. Quick Revision Notes (Hindi) -->
+      <article class="card">
+        <div class="card-banner">
+          <div class="banner-brand">MERITMAXX ACADEMY</div>
+          <div class="banner-exam">UPSC Principal / Vice Principal</div>
+          <div class="banner-pill">2. QUICK REVISION (HINDI)</div>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">HINDI MEDIUM • LAST-MINUTE CAPSULE</span>
+          <h3 class="card-title">2. Quick Revision Notes — Hindi Medium</h3>
+          <ul class="card-list">
+            <li>Complete Syllabus High-Yield Summary in Hindi</li>
+            <li>Key Rules, Dates, Committees &amp; Statutory Tables</li>
+            <li>Instant Downloadable PDF</li>
+          </ul>
+          <div class="price-box">
+            <span class="price-now">₹29</span>
+            <span class="price-old">₹50</span>
+            <span class="price-save">42% OFF</span>
+          </div>
+          <a href="notes-checkout.html?note=qr-hi" class="buy-now-btn">Buy Now — ₹29</a>
+        </div>
+      </article>
+
+      <!-- 3. Topic i: General Knowledge -->
+      <article class="card">
+        <div class="card-banner">
+          <div class="banner-brand">MERITMAXX ACADEMY</div>
+          <div class="banner-exam">Detailed Syllabus Unit (i)</div>
+          <div class="banner-pill">3. GENERAL KNOWLEDGE</div>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">BILINGUAL (ENGLISH + HINDI) • DETAILED NOTES</span>
+          <h3 class="card-title">3. General Knowledge including Contemporary Social, Economic and Cultural Issues</h3>
+          <ul class="card-list">
+            <li>Comprehensive Bilingual Notes (English &amp; Hindi)</li>
+            <li>National Schemes, Social, Economic &amp; Cultural Issues</li>
+            <li>Instant Downloadable PDF</li>
+          </ul>
+          <div class="price-box">
+            <span class="price-now">₹19</span>
+            <span class="price-old">₹50</span>
+            <span class="price-save">62% OFF</span>
+          </div>
+          <a href="notes-checkout.html?note=t1" class="buy-now-btn">Buy Now — ₹19</a>
+        </div>
+      </article>
+
+      <!-- 4. Topic ii: Hindi and English Language Skills -->
+      <article class="card">
+        <div class="card-banner">
+          <div class="banner-brand">MERITMAXX ACADEMY</div>
+          <div class="banner-exam">Detailed Syllabus Unit (ii)</div>
+          <div class="banner-pill">4. LANGUAGE SKILLS</div>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">BILINGUAL (ENGLISH + HINDI) • DETAILED NOTES</span>
+          <h3 class="card-title">4. Hindi and English Language Skills</h3>
+          <ul class="card-list">
+            <li>Comprehensive Bilingual Notes (English &amp; Hindi)</li>
+            <li>Grammar, Comprehension, Usage &amp; Official Vocabulary</li>
+            <li>Instant Downloadable PDF</li>
+          </ul>
+          <div class="price-box">
+            <span class="price-now">₹19</span>
+            <span class="price-old">₹50</span>
+            <span class="price-save">62% OFF</span>
+          </div>
+          <a href="notes-checkout.html?note=t2" class="buy-now-btn">Buy Now — ₹19</a>
+        </div>
+      </article>
+
+      <!-- 5. Topic iii: Reasoning Ability and Quantitative Aptitude -->
+      <article class="card">
+        <div class="card-banner">
+          <div class="banner-brand">MERITMAXX ACADEMY</div>
+          <div class="banner-exam">Detailed Syllabus Unit (iii)</div>
+          <div class="banner-pill">5. REASONING &amp; APTITUDE</div>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">BILINGUAL (ENGLISH + HINDI) • DETAILED NOTES</span>
+          <h3 class="card-title">5. Reasoning Ability and Quantitative Aptitude</h3>
+          <ul class="card-list">
+            <li>Comprehensive Bilingual Notes (English &amp; Hindi)</li>
+            <li>Logical Reasoning, Data Interpretation &amp; Quant Formulas</li>
+            <li>Instant Downloadable PDF</li>
+          </ul>
+          <div class="price-box">
+            <span class="price-now">₹19</span>
+            <span class="price-old">₹50</span>
+            <span class="price-save">62% OFF</span>
+          </div>
+          <a href="notes-checkout.html?note=t3" class="buy-now-btn">Buy Now — ₹19</a>
+        </div>
+      </article>
+
+      <!-- 6. Topic iv: Educational Policies & Measurement and Evaluation -->
+      <article class="card">
+        <div class="card-banner">
+          <div class="banner-brand">MERITMAXX ACADEMY</div>
+          <div class="banner-exam">Detailed Syllabus Unit (iv)</div>
+          <div class="banner-pill">6. POLICIES &amp; EVALUATION</div>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">BILINGUAL (ENGLISH + HINDI) • DETAILED NOTES</span>
+          <h3 class="card-title">6. Educational Policies &amp; Educational Measurement and Evaluation</h3>
+          <ul class="card-list">
+            <li>Comprehensive Bilingual Notes (English &amp; Hindi)</li>
+            <li>NEP 2020, NCF, RTE, Assessment Tools &amp; Psychometrics</li>
+            <li>Instant Downloadable PDF</li>
+          </ul>
+          <div class="price-box">
+            <span class="price-now">₹19</span>
+            <span class="price-old">₹50</span>
+            <span class="price-save">62% OFF</span>
+          </div>
+          <a href="notes-checkout.html?note=t4" class="buy-now-btn">Buy Now — ₹19</a>
+        </div>
+      </article>
+
+      <!-- 7. Topic v: Management and Financial Administration -->
+      <article class="card">
+        <div class="card-banner">
+          <div class="banner-brand">MERITMAXX ACADEMY</div>
+          <div class="banner-exam">Detailed Syllabus Unit (v)</div>
+          <div class="banner-pill">7. MANAGEMENT &amp; FINANCE</div>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">BILINGUAL (ENGLISH + HINDI) • DETAILED NOTES</span>
+          <h3 class="card-title">7. Management and Financial Administration</h3>
+          <ul class="card-list">
+            <li>Comprehensive Bilingual Notes (English &amp; Hindi)</li>
+            <li>GFR 2017, GeM, School Leadership, Budgeting &amp; Audit</li>
+            <li>Instant Downloadable PDF</li>
+          </ul>
+          <div class="price-box">
+            <span class="price-now">₹19</span>
+            <span class="price-old">₹50</span>
+            <span class="price-save">62% OFF</span>
+          </div>
+          <a href="notes-checkout.html?note=t5" class="buy-now-btn">Buy Now — ₹19</a>
+        </div>
+      </article>
+
+      <!-- 8. Topic vi: Office Procedure -->
+      <article class="card">
+        <div class="card-banner">
+          <div class="banner-brand">MERITMAXX ACADEMY</div>
+          <div class="banner-exam">Detailed Syllabus Unit (vi)</div>
+          <div class="banner-pill">8. OFFICE PROCEDURE</div>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">BILINGUAL (ENGLISH + HINDI) • DETAILED NOTES</span>
+          <h3 class="card-title">8. Office Procedure</h3>
+          <ul class="card-list">
+            <li>Comprehensive Bilingual Notes (English &amp; Hindi)</li>
+            <li>CSMOP, CCS Conduct &amp; CCA Rules, FR/SR, Leave, LTC &amp; RTI</li>
+            <li>Instant Downloadable PDF</li>
+          </ul>
+          <div class="price-box">
+            <span class="price-now">₹19</span>
+            <span class="price-old">₹50</span>
+            <span class="price-save">62% OFF</span>
+          </div>
+          <a href="notes-checkout.html?note=t6" class="buy-now-btn">Buy Now — ₹19</a>
+        </div>
+      </article>
+
+      <!-- 9. Topic vii: Pedagogy in Education -->
+      <article class="card">
+        <div class="card-banner">
+          <div class="banner-brand">MERITMAXX ACADEMY</div>
+          <div class="banner-exam">Detailed Syllabus Unit (vii)</div>
+          <div class="banner-pill">9. PEDAGOGY IN EDUCATION</div>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">BILINGUAL (ENGLISH + HINDI) • DETAILED NOTES</span>
+          <h3 class="card-title">9. Pedagogy in Education</h3>
+          <ul class="card-list">
+            <li>Comprehensive Bilingual Notes (English &amp; Hindi)</li>
+            <li>Learning Theories, Inclusive Education, RPwD &amp; Classroom Practice</li>
+            <li>Instant Downloadable PDF</li>
+          </ul>
+          <div class="price-box">
+            <span class="price-now">₹19</span>
+            <span class="price-old">₹50</span>
+            <span class="price-save">62% OFF</span>
+          </div>
+          <a href="notes-checkout.html?note=t7" class="buy-now-btn">Buy Now — ₹19</a>
+        </div>
+      </article>
+
+      <!-- 10. Topic viii: Digital Literacy -->
+      <article class="card">
+        <div class="card-banner">
+          <div class="banner-brand">MERITMAXX ACADEMY</div>
+          <div class="banner-exam">Detailed Syllabus Unit (viii)</div>
+          <div class="banner-pill">10. DIGITAL LITERACY</div>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">BILINGUAL (ENGLISH + HINDI) • DETAILED NOTES</span>
+          <h3 class="card-title">10. Digital Literacy</h3>
+          <ul class="card-list">
+            <li>Comprehensive Bilingual Notes (English &amp; Hindi)</li>
+            <li>DIKSHA, SWAYAM, NISHTHA, ICT in Schools &amp; Cyber Safety</li>
+            <li>Instant Downloadable PDF</li>
+          </ul>
+          <div class="price-box">
+            <span class="price-now">₹19</span>
+            <span class="price-old">₹50</span>
+            <span class="price-save">62% OFF</span>
+          </div>
+          <a href="notes-checkout.html?note=t8" class="buy-now-btn">Buy Now — ₹19</a>
+        </div>
+      </article>
+
+      <!-- 11. All 8 Topics Detailed Notes Combo -->
+      <article class="card featured">
+        <div class="card-banner">
+          <div class="banner-brand">MERITMAXX ACADEMY</div>
+          <div class="banner-exam">UPSC Principal / Vice Principal</div>
+          <div class="banner-pill">11. ALL 8 TOPICS COMBO</div>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">BEST VALUE • SAVE ₹52</span>
+          <h3 class="card-title">11. All 8 Topics Detailed Notes Combo (Bilingual)</h3>
+          <ul class="card-list">
+            <li>All 8 Bilingual Detailed Syllabus PDFs (Items 3 to 10)</li>
+            <li>Covers GK, Languages, Aptitude, Policies, Finance, Offic
