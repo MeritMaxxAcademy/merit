@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PYQ Download | MERITMAXX ACADEMY</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #F4F7FC; color: #0F1D36; line-height: 1.5; }
+    header { background: #071736; border-bottom: 2px solid #E5B543; padding: 14px 18px; text-align: center; }
+    .brand { color: #FFF; text-decoration: none; font-weight: 900; font-size: 1.1rem; }
+    .brand span { color: #F5CE67; }
+    .wrap { max-width: 580px; margin: 28px auto 50px; padding: 0 16px; }
+    .card { background: #FFF; border: 1px solid #DCE4F2; border-radius: 16px; padding: 26px 20px; text-align: center; box-shadow: 0 10px 26px rgba(7,23,54,0.08); }
+    .icon { width: 60px; height: 60px; border-radius: 50%; background: #E6F7ED; color: #137333; font-size: 1.8rem; font-weight: 900; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; border: 2px solid #A8E2BF; }
+    .icon.warn { background: #FFF4E5; color: #B25E09; border-color: #FFD599; }
+    h1 { font-size: 1.5rem; color: #071736; margin-bottom: 6px; }
+    .sub { color: #52627E; font-size: 0.92rem; margin-bottom: 18px; }
+    .receipt { background: #F4F7FC; border: 1px solid #DCE4F2; border-radius: 10px; padding: 12px 14px; margin-bottom: 20px; text-align: left; font-size: 0.88rem; }
+    .row { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; }
+    .row span { color: #52627E; }
+    .row strong { color: #071736; word-break: break-all; }
+    .dl-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+    .btn { display: block; width: 100%; text-decoration: none; padding: 14px 16px; border-radius: 10px; background: linear-gradient(90deg, #C89624, #F5CE67); color: #071736; font-size: 0.95rem; font-weight: 900; }
+    .back { display: inline-block; margin-top: 6px; color: #0F3068; font-weight: 700; text-decoration: none; font-size: 0.9rem; }
+    .note { margin-top: 18px; padding-top: 14px; border-top: 1px solid #DCE4F2; font-size: 0.82rem; color: #52627E; }
+    .note a { color: #0F3068; font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="brand">MERITMAXX <span>ACADEMY</span></a>
+  </header>
+
+  <main class="wrap">
+    <div class="card" id="box"></div>
+  </main>
+
+  <script>
+    const base = "https://github.com/MeritMaxxAcademy/merit/releases/download/v.10/";
+
+    const pdfs = {
+      "tgt-2026": { label: "📥 Download UP TGT Maths 2026 Solved Paper PDF", file: base + "up-tgt-maths-pyq-2026.pdf" },
+      "tgt-2021": { label: "📥 Download UP TGT Maths 2021 Solved Paper PDF", file: base + "up-tgt-maths-pyq-2021.pdf" },
+      "tgt-2016": { label: "📥 Download UP TGT Maths 2016 Solved Paper PDF", file: base + "up-tgt-maths-pyq-2016.pdf" },
+      "tgt-2013": { label: "📥 Download UP TGT Maths 2013 Solved Paper PDF", file: base + "up-tgt-maths-pyq-2013.pdf" },
+      "tgt-2011": { label: "📥 Download UP TGT Maths 2011 Solved Paper PDF", file: base + "up-tgt-maths-pyq-2011.pdf" },
+      "pgt-2026": { label: "📥 Download UP PGT Maths 2026 Solved Paper PDF", file: base + "up-pgt-maths-pyq-2026.pdf" },
+      "pgt-2021": { label: "📥 Download UP PGT Maths 2021 Solved Paper PDF", file: base + "up-pgt-maths-pyq-2021.pdf" },
+      "pgt-2016": { label: "📥 Download UP PGT Maths 2016 Solved Paper PDF", file: base + "up-pgt-maths-pyq-2016.pdf" },
+      "pgt-2013": { label: "📥 Download UP PGT Maths 2013 Solved Paper PDF", file: base + "up-pgt-maths-pyq-2013.pdf" },
+      "pgt-2011": { label: "📥 Download UP PGT Maths 2011 Solved Paper PDF", file: base + "up-pgt-maths-pyq-2011.pdf" }
+    };
+
+    const titles = {
+      "all-combo": "Complete UP TGT & PGT Maths PYQ Pack (2011–2026)",
+      "tgt-combo": "UP TGT Maths — All 5 Solved Papers (2011–2026)",
+      "tgt-2026":  "UP TGT Mathematics — 2026 Solved Paper",
+      "tgt-2021":  "UP TGT Mathematics — 2021 Solved Paper",
+      "tgt-2016":  "UP TGT Mathematics — 2016 Solved Paper",
+      "tgt-2013":  "UP TGT Mathematics — 2013 Solved Paper",
+      "tgt-2011":  "UP TGT Mathematics — 2011 Solved Paper",
+      "pgt-combo": "UP PGT Maths — All 5 Solved Papers (2011–2026)",
+      "pgt-2026":  "UP PGT Mathematics — 2026 Solved Paper",
+      "pgt-2021":  "UP PGT Mathematics — 2021 Solved Paper",
+      "pgt-2016":  "UP PGT Mathematics — 2016 Solved Paper",
+      "pgt-2013":  "UP PGT Mathematics — 2013 Solved Paper",
+      "pgt-2011":  "UP PGT Mathematics — 2011 Solved Paper"
+    };
+
+    const bundles = {
+      "all-combo": ["tgt-2026", "tgt-2021", "tgt-2016", "tgt-2013", "tgt-2011", "pgt-2026", "pgt-2021", "pgt-2016", "pgt-2013", "pgt-2011"],
+      "tgt-combo": ["tgt-2026", "tgt-2021", "tgt-2016", "tgt-2013", "tgt-2011"],
+      "pgt-combo": ["pgt-2026", "pgt-2021", "pgt-2016", "pgt-2013", "pgt-2011"]
+    };
+
+    const q = new URLSearchParams(window.location.search);
+    const id = q.get("pyq");
+    const payId = q.get("payment_id");
+    const box = document.getElementById("box");
+
+    if (!payId || !titles[id]) {
+      box.innerHTML = `
+        <div class="icon warn">!</div>
+        <h1>Payment Verification Required</h1>
+        <p class="sub">No active payment found. Please select a previous year paper from our store to purchase.</p>
+        <a href="up-tgt-pgt-pyq.html" class="btn">Go to UP TGT / PGT PYQ Store</a>
+        <p class="note">Already paid? Email your Payment ID to <a href="mailto:dg19ninety7@gmail.com">dg19ninety7@gmail.com</a>.</p>
+      `;
+    } else {
+      const keys = bundles[id] || [id];
+      const btns = keys.map(k => `<a href="${pdfs[k].file}" class="btn">${pdfs[k].label}</a>`).join("");
+
+      box.innerHTML = `
+        <div class="icon">✓</div>
+        <h1>Payment Successful!</h1>
+        <p class="sub">Your Solved Paper PDF download is ready below.</p>
+        <div class="receipt">
+          <div class="row"><span>Product:</span><strong>${titles[id]}</strong></div>
+          <div class="row"><span>Payment ID:</span><strong>${payId}</strong></div>
+        </div>
+        <div class="dl-list">${btns}</div>
+        <a href="index.html" class="back">&larr; Back to MERITMAXX ACADEMY</a>
+        <p class="note">Save a screenshot of your Payment ID. Need help? Email <a href="mailto:dg19ninety7@gmail.com">dg19ninety7@gmail.com</a>.</p>
+      `;
+    }
+  </script>
+</body>
+</html>
