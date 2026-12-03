@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notes Download | MERITMAXX ACADEMY</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #F4F7FC; color: #0F1D36; line-height: 1.5; }
+    header { background: #071736; border-bottom: 2px solid #E5B543; padding: 14px 18px; text-align: center; }
+    .brand { color: #FFF; text-decoration: none; font-weight: 900; font-size: 1.1rem; }
+    .brand span { color: #F5CE67; }
+    .wrap { max-width: 580px; margin: 28px auto 50px; padding: 0 16px; }
+    .card { background: #FFF; border: 1px solid #DCE4F2; border-radius: 16px; padding: 26px 20px; text-align: center; box-shadow: 0 10px 26px rgba(7,23,54,0.08); }
+    .icon { width: 60px; height: 60px; border-radius: 50%; background: #E6F7ED; color: #137333; font-size: 1.8rem; font-weight: 900; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; border: 2px solid #A8E2BF; }
+    .icon.warn { background: #FFF4E5; color: #B25E09; border-color: #FFD599; }
+    h1 { font-size: 1.5rem; color: #071736; margin-bottom: 6px; }
+    .sub { color: #52627E; font-size: 0.92rem; margin-bottom: 18px; }
+    .receipt { background: #F4F7FC; border: 1px solid #DCE4F2; border-radius: 10px; padding: 12px 14px; margin-bottom: 20px; text-align: left; font-size: 0.88rem; }
+    .row { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; }
+    .row span { color: #52627E; }
+    .row strong { color: #071736; word-break: break-all; }
+    .dl-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+    .btn { display: block; width: 100%; text-decoration: none; padding: 14px 16px; border-radius: 10px; background: linear-gradient(90deg, #C89624, #F5CE67); color: #071736; font-size: 0.95rem; font-weight: 900; }
+    .back { display: inline-block; margin-top: 6px; color: #0F3068; font-weight: 700; text-decoration: none; font-size: 0.9rem; }
+    .note { margin-top: 18px; padding-top: 14px; border-top: 1px solid #DCE4F2; font-size: 0.82rem; color: #52627E; }
+    .note a { color: #0F3068; font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="brand">MERITMAXX <span>ACADEMY</span></a>
+  </header>
+
+  <main class="wrap">
+    <div class="card" id="box"></div>
+  </main>
+
+  <script>
+    const base = "pdfs/";
+    const pdfs = {
+      "qr-en": { label: "📥 Download 1. Quick Revision Notes (English) PDF", file: base + "upsc-quick-revision-notes-english.pdf", name: "upsc-quick-revision-notes-english.pdf" },
+      "qr-hi": { label: "📥 Download 2. Quick Revision Notes (Hindi) PDF", file: base + "upsc-quick-revision-notes-hindi.pdf", name: "upsc-quick-revision-notes-hindi.pdf" },
+      "t1": { label: "📥 Download 3. General Knowledge Notes PDF", file: base + "upsc-notes-1-general-knowledge.pdf", name: "upsc-notes-1-general-knowledge.pdf" },
+      "t2": { label: "📥 Download 4. Hindi & English Language Skills PDF", file: base + "upsc-notes-2-hindi-english-skills.pdf", name: "upsc-notes-2-hindi-english-skills.pdf" },
+      "t3": { label: "📥 Download 5. Reasoning & Quantitative Aptitude PDF", file: base + "upsc-notes-3-reasoning-quant.pdf", name: "upsc-notes-3-reasoning-quant.pdf" },
+      "t4": { label: "📥 Download 6. Educational Policies & Evaluation PDF", file: base + "upsc-notes-4-educational-policies-evaluation.pdf", name: "upsc-notes-4-educational-policies-evaluation.pdf" },
+      "t5": { label: "📥 Download 7. Management & Financial Admin PDF", file: base + "upsc-notes-5-management-financial-admin.pdf", name: "upsc-notes-5-management-financial-admin.pdf" },
+      "t6": { label: "📥 Download 8. Office Procedure Notes PDF", file: base + "upsc-notes-6-office-procedure.pdf", name: "upsc-notes-6-office-procedure.pdf" },
+      "t7": { label: "📥 Download 9. Pedagogy in Education Notes PDF", file: base + "upsc-notes-7-pedagogy-in-education.pdf", name: "upsc-notes-7-pedagogy-in-education.pdf" },
+      "t8": { label: "📥 Download 10. Digital Literacy Notes PDF", file: base + "upsc-notes-8-digital-literacy.pdf", name: "upsc-notes-8-digital-literacy.pdf" }
+    };
+
+    const titles = {
+      "qr-en": "1. Quick Revision Notes — English Medium",
+      "qr-hi": "2. Quick Revision Notes — Hindi Medium",
+      "t1": "3. General Knowledge including Contemporary Issues",
+      "t2": "4. Hindi and English Language Skills",
+      "t3": "5. Reasoning Ability and Quantitative Aptitude",
+      "t4": "6. Educational Policies & Measurement and Evaluation",
+      "t5": "7. Management and Financial Administration",
+      "t6": "8. Office Procedure",
+      "t7": "9. Pedagogy in Education",
+      "t8": "10. Digital Literacy",
+      "combo8": "11. All 8 Topics Detailed Notes Combo (Bilingual)"
+    };
+
+    const q = new URLSearchParams(window.location.search);
+    const id = q.get("note");
+    const payId = q.get("payment_id");
+    const box = document.getElementById("box");
+
+    if (!payId || !titles[id]) {
+      box.innerHTML = `
+        <div class="icon warn">!</div>
+        <h1>Payment Verification Required</h1>
+        <p class="sub">No active payment found. Please select your study notes from our store to purchase.</p>
+        <a href="upsc-principal-notes.html" class="btn">Go to Study Notes Store</a>
+        <p class="note">Already paid? Email your Payment ID to <a href="mailto:dg19ninety7@gmail.com">dg19ninety7@gmail.com</a>.</p>
+      `;
+    } else {
+      const keys = id === "combo8"
+        ? ["t1", "t2", "t3", "t4", "t5", "t6", "t7", "t8"]
+        : [id];
+
+      const btns = keys.map(k => `<a href="${pdfs[k].file}" download="${pdfs[k].name}" class="btn">${pdfs[k].label}</a>`).join("");
+
+      box.innerHTML = `
+        <div class="icon">✓</div>
+        <h1>Payment Successful!</h1>
+        <p class="sub">Your Notes PDF download is ready below.</p>
+        <div class="receipt">
+          <div class="row"><span>Product:</span><strong>${titles[id]}</strong></div>
+          <div class="row"><span>Payment ID:</span><strong>${payId}</strong></div>
+        </div>
+        <div class="dl-list">${btns}</div>
+        <a href="index.html" class="back">&larr; Back to MERITMAXX ACADEMY</a>
+        <p class="note">Save a screenshot of your Payment ID. Need help? Email <a href="mailto:dg19ninety7@gmail.com">dg19ninety7@gmail.com</a>.</p>
+      `;
+    }
+  </script>
+</body>
+</html>
