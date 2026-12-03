@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Payment Successful | MeritMaxx Academy</title>
+  <title>Payment Successful | MERITMAXX ACADEMY</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #F4F7FC; color: #0F1D36; line-height: 1.5; }
@@ -38,12 +38,18 @@
   </main>
 
   <script>
+    const base = "https://github.com/MeritMaxxAcademy/merit/releases/download/v.10/";
     const pdfs = {
-      "1": { label: "📥 Download Mock Test 1 PDF", file: "https://github.com/MeritMaxxAcademy/merit/releases/download/v.10/mock-test-1.pdf" },
-      "2": { label: "📥 Download Mock Test 2 PDF", file: "https://github.com/MeritMaxxAcademy/merit/releases/download/v.10/mock-test-2.pdf" },
-      "3": { label: "📥 Download Mock Test 3 PDF", file: "https://github.com/MeritMaxxAcademy/merit/releases/download/v.10/mock-test-3.pdf" },
-      "4": { label: "📥 Download Mock Test 4 PDF", file: "https://github.com/MeritMaxxAcademy/merit/releases/download/v.10/mock-test-4.pdf" },
-      "5": { label: "📥 Download Mock Test 5 PDF", file: "https://github.com/MeritMaxxAcademy/merit/releases/download/v.10/mock-test-5.pdf" }
+      "1": { label: "📥 Download Mock Test 1 PDF", file: base + "mock-test-1.pdf" },
+      "2": { label: "📥 Download Mock Test 2 PDF", file: base + "mock-test-2.pdf" },
+      "3": { label: "📥 Download Mock Test 3 PDF", file: base + "mock-test-3.pdf" },
+      "4": { label: "📥 Download Mock Test 4 PDF", file: base + "mock-test-4.pdf" },
+      "5": { label: "📥 Download Mock Test 5 PDF", file: base + "mock-test-5.pdf" },
+      "6": { label: "📥 Download Mock Test 6 PDF", file: base + "mock-test-6.pdf" },
+      "7": { label: "📥 Download Mock Test 7 PDF", file: base + "mock-test-7.pdf" },
+      "8": { label: "📥 Download Mock Test 8 PDF", file: base + "mock-test-8.pdf" },
+      "9": { label: "📥 Download Mock Test 9 PDF", file: base + "mock-test-9.pdf" },
+      "10": { label: "📥 Download Mock Test 10 PDF", file: base + "mock-test-10.pdf" }
     };
 
     const titles = {
@@ -52,7 +58,13 @@
       "3": "UPSC Principal / VP — Mock Test 3",
       "4": "UPSC Principal / VP — Mock Test 4",
       "5": "UPSC Principal / VP — Mock Test 5",
-      "combo": "Complete 5-Mock Test Combo (Tests 1–5)"
+      "6": "UPSC Principal / VP — Mock Test 6",
+      "7": "UPSC Principal / VP — Mock Test 7",
+      "8": "UPSC Principal / VP — Mock Test 8",
+      "9": "UPSC Principal / VP — Mock Test 9",
+      "10": "UPSC Principal / VP — Mock Test 10",
+      "combo": "5-Mock Test Combo (Tests 1–5)",
+      "combo10": "Complete 10-Mock Test Combo (Tests 1–10)"
     };
 
     const q = new URLSearchParams(window.location.search);
@@ -69,8 +81,13 @@
         <p class="note">Already paid? Email your Payment ID to <a href="mailto:dg19ninety7@gmail.com">dg19ninety7@gmail.com</a>.</p>
       `;
     } else {
-      const list = id === "combo" ? Object.values(pdfs) : [pdfs[id]];
-      const btns = list.map(p => `<a href="${p.file}" class="btn">${p.label}</a>`).join("");
+      const keys = id === "combo10"
+        ? ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
+        : id === "combo"
+          ? ["1", "2", "3", "4", "5"]
+          : [id];
+
+      const btns = keys.map(k => `<a href="${pdfs[k].file}" class="btn">${pdfs[k].label}</a>`).join("");
 
       box.innerHTML = `
         <div class="icon">✓</div>
@@ -81,7 +98,7 @@
           <div class="row"><span>Payment ID:</span><strong>${payId}</strong></div>
         </div>
         <div class="dl-list">${btns}</div>
-        <a href="index.html" class="back">&larr; Back to Merit Maxx Academy</a>
+        <a href="index.html" class="back">&larr; Back to MERITMAXX ACADEMY</a>
         <p class="note">Save a screenshot of your Payment ID. Need help? Email <a href="mailto:dg19ninety7@gmail.com">dg19ninety7@gmail.com</a>.</p>
       `;
     }
