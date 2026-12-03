@@ -38,18 +38,18 @@
   </main>
 
   <script>
-    const base = "https://github.com/MeritMaxxAcademy/merit/releases/download/v.10/";
+    const base = "pdfs/";
     const pdfs = {
-      "1": { label: "📥 Download Mock Test 1 PDF", file: base + "mock-test-1.pdf" },
-      "2": { label: "📥 Download Mock Test 2 PDF", file: base + "mock-test-2.pdf" },
-      "3": { label: "📥 Download Mock Test 3 PDF", file: base + "mock-test-3.pdf" },
-      "4": { label: "📥 Download Mock Test 4 PDF", file: base + "mock-test-4.pdf" },
-      "5": { label: "📥 Download Mock Test 5 PDF", file: base + "mock-test-5.pdf" },
-      "6": { label: "📥 Download Mock Test 6 PDF", file: base + "mock-test-6.pdf" },
-      "7": { label: "📥 Download Mock Test 7 PDF", file: base + "mock-test-7.pdf" },
-      "8": { label: "📥 Download Mock Test 8 PDF", file: base + "mock-test-8.pdf" },
-      "9": { label: "📥 Download Mock Test 9 PDF", file: base + "mock-test-9.pdf" },
-      "10": { label: "📥 Download Mock Test 10 PDF", file: base + "mock-test-10.pdf" }
+      "1": { label: "📥 Download Mock Test 1 PDF", file: base + "mock-test-1.pdf", name: "mock-test-1.pdf" },
+      "2": { label: "📥 Download Mock Test 2 PDF", file: base + "mock-test-2.pdf", name: "mock-test-2.pdf" },
+      "3": { label: "📥 Download Mock Test 3 PDF", file: base + "mock-test-3.pdf", name: "mock-test-3.pdf" },
+      "4": { label: "📥 Download Mock Test 4 PDF", file: base + "mock-test-4.pdf", name: "mock-test-4.pdf" },
+      "5": { label: "📥 Download Mock Test 5 PDF", file: base + "mock-test-5.pdf", name: "mock-test-5.pdf" },
+      "6": { label: "📥 Download Mock Test 6 PDF", file: base + "mock-test-6.pdf", name: "mock-test-6.pdf" },
+      "7": { label: "📥 Download Mock Test 7 PDF", file: base + "mock-test-7.pdf", name: "mock-test-7.pdf" },
+      "8": { label: "📥 Download Mock Test 8 PDF", file: base + "mock-test-8.pdf", name: "mock-test-8.pdf" },
+      "9": { label: "📥 Download Mock Test 9 PDF", file: base + "mock-test-9.pdf", name: "mock-test-9.pdf" },
+      "10": { label: "📥 Download Mock Test 10 PDF", file: base + "mock-test-10.pdf", name: "mock-test-10.pdf" }
     };
 
     const titles = {
@@ -87,7 +87,7 @@
           ? ["1", "2", "3", "4", "5"]
           : [id];
 
-      const btns = keys.map(k => `<a href="${pdfs[k].file}" class="btn">${pdfs[k].label}</a>`).join("");
+      const btns = keys.map(k => `<a href="${pdfs[k].file}" download="${pdfs[k].name}" class="btn">${pdfs[k].label}</a>`).join("");
 
       box.innerHTML = `
         <div class="icon">✓</div>
