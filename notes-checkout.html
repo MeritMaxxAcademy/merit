@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notes Checkout | MERITMAXX ACADEMY</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #F4F7FC; color: #0F1D36; line-height: 1.5; }
+    header { background: #071736; border-bottom: 2px solid #E5B543; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
+    .brand { color: #FFF; text-decoration: none; font-weight: 900; font-size: 1.1rem; }
+    .brand span { color: #F5CE67; }
+    .back { color: #D6E1F5; text-decoration: none; font-size: 0.9rem; font-weight: 700; }
+    .wrap { max-width: 680px; margin: 22px auto 50px; padding: 0 16px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+    .tab { text-decoration: none; padding: 7px 11px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; background: #FFF; color: #0F3068; border: 1px solid #DCE4F2; }
+    .tab.active { background: #071736; color: #F5CE67; border-color: #071736; }
+    .card { background: #FFF; border: 1px solid #DCE4F2; border-radius: 16px; padding: 22px; box-shadow: 0 8px 24px rgba(7,23,54,0.07); margin-bottom: 18px; }
+    .badge { display: inline-block; background: #EEF3FC; color: #0F3068; font-size: 0.74rem; font-weight: 800; padding: 4px 10px; border-radius: 6px; margin-bottom: 8px; }
+    h1 { font-size: 1.4rem; color: #071736; margin-bottom: 8px; line-height: 1.3; }
+    .desc { color: #52627E; font-size: 0.92rem; margin-bottom: 16px; }
+    .specs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .spec { background: #F4F7FC; border: 1px solid #DCE4F2; border-radius: 9px; padding: 10px 12px; }
+    .spec span { display: block; font-size: 0.72rem; color: #52627E; font-weight: 700; text-transform: uppercase; }
+    .spec strong { font-size: 0.95rem; color: #071736; }
+    .list { list-style: none; font-size: 0.9rem; display: flex; flex-direction: column; gap: 7px; }
+    .list li::before { content: "✓ "; color: #18428A; font-weight: 900; }
+    .price-bar { display: flex; justify-content: space-between; align-items: center; background: #F4F7FC; padding: 12px 14px; border-radius: 10px; margin-bottom: 16px; }
+    .price-bar strong { font-size: 1.6rem; color: #071736; }
+    .field { margin-bottom: 12px; }
+    label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 4px; color: #071736; }
+    input { width: 100%; padding: 11px 12px; border: 1.5px solid #DCE4F2; border-radius: 9px; font-size: 0.95rem; }
+    .btn { width: 100%; padding: 14px; border: none; border-radius: 10px; background: linear-gradient(90deg, #C89624, #F5CE67); color: #071736; font-size: 1.02rem; font-weight: 900; cursor: pointer; margin-top: 6px; }
+    .note { text-align: center; font-size: 0.78rem; color: #52627E; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="brand">MERITMAXX <span>ACADEMY</span></a>
+    <a href="upsc-principal-notes.html" class="back">&larr; Back</a>
+  </header>
+
+  <main class="wrap">
+    <div class="tabs" id="tabs"></div>
+
+    <div class="card">
+      <span class="badge" id="badge">QUICK REVISION NOTES</span>
+      <h1 id="title">1. Quick Revision Notes — English Medium</h1>
+      <p class="desc" id="desc">Crisp exam-oriented summary covering key rules, policies, committees, and statutory provisions.</p>
+
+      <div class="specs">
+        <div class="spec"><span>Medium</span><strong id="langSpec">English</strong></div>
+        <div class="spec"><span>Deliverable</span><strong id="fileSpec">1 PDF</strong></div>
+        <div class="spec"><span>Exam</span><strong>UPSC Principal / VP</strong></div>
+        <div class="spec"><span>Access</span><strong>Instant Download</strong></div>
+      </div>
+
+      <ul class="list">
+        <li>Strictly aligned with the official UPSC Principal &amp; Vice Principal syllabus</li>
+        <li>Structured tables, key dates, statutory rules, and high-yield exam pointers</li>
+        <li>Instant downloadable PDF immediately after payment</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="price-bar">
+        <span>Total Payable</span>
+        <strong id="price">₹29</strong>
+      </div>
+
+      <form id="payForm">
+        <div class="field">
+          <label for="uName">Full Name *</label>
+          <input type="text" id="uName" placeholder="Enter your name" required />
+        </div>
+        <div class="field">
+          <label for="uEmail">Email Address *</label>
+          <input type="email" id="uEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label for="uPhone">WhatsApp / Mobile Number *</label>
+          <input type="tel" id="uPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required />
+        </div>
+        <button type="submit" class="btn" id="payBtn">Buy Now — ₹29</button>
+        <p class="note">Secured by Razorpay • UPI, Cards &amp; NetBanking • Digital PDFs are non-refundable once delivered</p>
+      </form>
+    </div>
+  </main>
+
+  <script src="https://checkout.razorpay.com/v1/checkout.js" async></script>
+  <script>
+    const RAZORPAY_KEY_ID = "rzp_live_U7F0QfgyQDhKjg";
+
+    const notes = {
+      "combo8": { id: "combo8", tab: "11. All 8 Topics (₹100)", badge: "BEST VALUE • SAVE ₹52", title: "11. All 8 Topics Detailed Notes Combo (Bilingual)", price: 100, lang: "Bilingual (Eng + Hin)", files: "8 Topic PDFs", desc: "Complete set of all 8 syllabus-wise detailed notes PDFs (Items 3 to 10) in Bilingual format." },
+      "qr-en": { id: "qr-en", tab: "1. Quick Rev Eng (₹29)", badge: "QUICK REVISION • ENGLISH", title: "1. Quick Revision Notes — English Medium", price: 29, lang: "English Medium", files: "1 PDF", desc: "High-yield last-minute revision capsule in English covering the entire UPSC Principal & VP syllabus." },
+      "qr-hi": { id: "qr-hi", tab: "2. Quick Rev Hin (₹29)", badge: "QUICK REVISION • HINDI", title: "2. Quick Revision Notes — Hindi Medium", price: 29, lang: "Hindi Medium", files: "1 PDF", desc: "High-yield last-minute revision capsule in Hindi covering the entire UPSC Principal & VP syllabus." },
+      "t1": { id: "t1", tab: "3. GK (₹19)", badge: "SYLLABUS UNIT (i) • BILINGUAL", title: "3. General Knowledge including Contemporary Social, Economic and Cultural Issues", price: 19, lang: "Bilingual (Eng + Hin)", files: "1 Detailed PDF", desc: "Detailed bilingual notes on contemporary social, economic, and cultural issues and national initiatives." },
+      "t2": { id: "t2", tab: "4. Languages (₹19)", badge: "SYLLABUS UNIT (ii) • BILINGUAL", title: "4. Hindi and English Language Skills", price: 19, lang: "Bilingual (Eng + Hin)", files: "1 Detailed PDF", desc: "Detailed bilingual notes covering Hindi and English grammar, comprehension, and administrative usage." },
+      "t3": { id: "t3", tab: "5. Reasoning & Quant (₹19)", badge: "SYLLABUS UNIT (iii) • BILINGUAL", title: "5. Reasoning Ability and Quantitative Aptitude", price: 19, lang: "Bilingual (Eng + Hin)", files: "1 Detailed PDF", desc: "Detailed bilingual notes on logical reasoning, analytical ability, and quantitative aptitude concepts." },
+      "t4": { id: "t4", tab: "6. Policies & Eval (₹19)", badge: "SYLLABUS UNIT (iv) • BILINGUAL", title: "6. Educational Policies & Educational Measurement and Evaluation", price: 19, lang: "Bilingual (Eng + Hin)", files: "1 Detailed PDF", desc: "Detailed bilingual notes on NEP 2020, NCF, RTE Act 2009, educational measurement, and evaluation." },
+      "t5": { id: "t5", tab: "7. Mgmt & Finance (₹19)", badge: "SYLLABUS UNIT (v) • BILINGUAL", title: "7. Management and Financial Administration", price: 19, lang: "Bilingual (Eng + Hin)", files: "1 Detailed PDF", desc: "Detailed bilingual notes on school management, leadership, GFR 2017, GeM, and financial administration." },
+      "t6": { id: "t6", tab: "8. Office Procedure (₹19)", badge: "SYLLABUS UNIT (vi) • BILINGUAL", title: "8. Office Procedure", price: 19, lang: "Bilingual (Eng + Hin)", files: "1 Detailed PDF", desc: "Detailed bilingual notes on CSMOP, CCS Conduct & CCA Rules, FR/SR, Leave Rules, LTC, and RTI." },
+      "t7": { id: "t7", tab: "9. Pedagogy (₹19)", badge: "SYLLABUS UNIT (vii) • BILINGUAL", title: "9. Pedagogy in Education", price: 19, lang: "Bilingual (Eng + Hin)", files: "1 Detailed PDF", desc: "Detailed bilingual notes on teaching-learning theories, inclusive education, RPwD Act, and pedagogy." },
+      "t8": { id: "t8", tab: "10. Digital Literacy (₹19)", badge: "SYLLABUS UNIT (viii) • BILINGUAL", title: "10. Digital Literacy", price: 19, lang: "Bilingual (Eng + Hin)", files: "1 Detailed PDF", desc: "Detailed bilingual notes on DIKSHA, SWAYAM, NISHTHA, ICT integration in education, and digital safety." }
+    };
+
+    const tabOrder = ["combo8", "qr-en", "qr-hi", "t1", "t2", "t3", "t4", "t5", "t6", "t7", "t8"];
+    const p = new URLSearchParams(window.location.search).get("note");
+    const item = notes[p] || notes["qr-en"];
+
+    document.getElementById("tabs").innerHTML = tabOrder.map(key => {
+      const t = notes[key];
+      return `<a href="notes-checkout.html?note=${t.id}" class="tab ${t.id === item.id ? "active" : ""}">${t.tab}</a>`;
+    }).join("");
+
+    document.getElementById("badge").textContent = item.badge;
+    document.getElementById("title").textContent = item.title;
+    document.getElementById("desc").textContent = item.desc;
+    document.getElementById("langSpec").textContent = item.lang;
+    document.getElementById("fileSpec").textContent = item.files;
+    document.getElementById("price").textContent = "₹" + item.price;
+    document.getElementById("payBtn").textContent = "Buy Now — ₹" + item.price;
+
+    document.getElementById("payForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!RAZORPAY_KEY_ID || RAZORPAY_KEY_ID === "YOUR_RAZORPAY_KEY_ID") {
+        alert("Next: Add your Razorpay Key ID to activate checkout.");
+        return;
+      }
+      if (typeof Razorpay === "undefined") {
+        alert("Payment gateway is still loading. Please check your internet and try again.");
+        return;
+      }
+      const rzp = new Razorpay({
+        key: RAZORPAY_KEY_ID,
+        amount: item.price * 100,
+        currency: "INR",
+        name: "MERITMAXX ACADEMY",
+        description: item.title,
+        prefill: {
+          name: document.getElementById("uName").value.trim(),
+          email: document.getElementById("uEmail").value.trim(),
+          contact: document.getElementById("uPhone").value.trim()
+        },
+        theme: { color: "#071736" },
+        handler: function (res) {
+          window.location.href = "notes-success.html?note=" + item.id + "&payment_id=" + res.razorpay_payment_id;
+        }
+      });
+      rzp.open();
+    });
+  </script>
+</body>
+</html>
