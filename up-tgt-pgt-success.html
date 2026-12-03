@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Successful | MERITMAXX ACADEMY</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #F4F7FC; color: #0F1D36; line-height: 1.5; }
+    header { background: #071736; border-bottom: 2px solid #E5B543; padding: 14px 18px; text-align: center; }
+    .brand { color: #FFF; text-decoration: none; font-weight: 900; font-size: 1.1rem; }
+    .brand span { color: #F5CE67; }
+    .wrap { max-width: 580px; margin: 28px auto 50px; padding: 0 16px; }
+    .card { background: #FFF; border: 1px solid #DCE4F2; border-radius: 16px; padding: 26px 20px; text-align: center; box-shadow: 0 10px 26px rgba(7,23,54,0.08); }
+    .icon { width: 60px; height: 60px; border-radius: 50%; background: #E6F7ED; color: #137333; font-size: 1.8rem; font-weight: 900; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; border: 2px solid #A8E2BF; }
+    .icon.warn { background: #FFF4E5; color: #B25E09; border-color: #FFD599; }
+    h1 { font-size: 1.5rem; color: #071736; margin-bottom: 6px; }
+    .sub { color: #52627E; font-size: 0.92rem; margin-bottom: 18px; }
+    .receipt { background: #F4F7FC; border: 1px solid #DCE4F2; border-radius: 10px; padding: 12px 14px; margin-bottom: 20px; text-align: left; font-size: 0.88rem; }
+    .row { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; }
+    .row span { color: #52627E; }
+    .row strong { color: #071736; word-break: break-all; }
+    .dl-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+    .btn { display: block; width: 100%; text-decoration: none; padding: 14px 16px; border-radius: 10px; background: linear-gradient(90deg, #C89624, #F5CE67); color: #071736; font-size: 0.95rem; font-weight: 900; }
+    .back { display: inline-block; margin-top: 6px; color: #0F3068; font-weight: 700; text-decoration: none; font-size: 0.9rem; }
+    .note { margin-top: 18px; padding-top: 14px; border-top: 1px solid #DCE4F2; font-size: 0.82rem; color: #52627E; }
+    .note a { color: #0F3068; font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="brand">MERITMAXX <span>ACADEMY</span></a>
+  </header>
+
+  <main class="wrap">
+    <div class="card" id="box"></div>
+  </main>
+
+  <script>
+    const base = "https://github.com/MeritMaxxAcademy/merit/releases/download/v.10/";
+
+    const pdfs = {
+      "tgt-1":  { label: "📥 Download UP TGT Maths — Mock Test 1 PDF",  file: base + "up-tgt-maths-mock-1.pdf" },
+      "tgt-2":  { label: "📥 Download UP TGT Maths — Mock Test 2 PDF",  file: base + "up-tgt-maths-mock-2.pdf" },
+      "tgt-3":  { label: "📥 Download UP TGT Maths — Mock Test 3 PDF",  file: base + "up-tgt-maths-mock-3.pdf" },
+      "tgt-4":  { label: "📥 Download UP TGT Maths — Mock Test 4 PDF",  file: base + "up-tgt-maths-mock-4.pdf" },
+      "tgt-5":  { label: "📥 Download UP TGT Maths — Mock Test 5 PDF",  file: base + "up-tgt-maths-mock-5.pdf" },
+      "tgt-6":  { label: "📥 Download UP TGT Maths — Mock Test 6 PDF",  file: base + "up-tgt-maths-mock-6.pdf" },
+      "tgt-7":  { label: "📥 Download UP TGT Maths — Mock Test 7 PDF",  file: base + "up-tgt-maths-mock-7.pdf" },
+      "tgt-8":  { label: "📥 Download UP TGT Maths — Mock Test 8 PDF",  file: base + "up-tgt-maths-mock-8.pdf" },
+      "tgt-9":  { label: "📥 Download UP TGT Maths — Mock Test 9 PDF",  file: base + "up-tgt-maths-mock-9.pdf" },
+      "tgt-10": { label: "📥 Download UP TGT Maths — Mock Test 10 PDF", file: base + "up-tgt-maths-mock-10.pdf" },
+
+      "pgt-1":  { label: "📥 Download UP PGT Maths — Mock Test 1 PDF",  file: base + "up-pgt-maths-mock-1.pdf" },
+      "pgt-2":  { label: "📥 Download UP PGT Maths — Mock Test 2 PDF",  file: base + "up-pgt-maths-mock-2.pdf" },
+      "pgt-3":  { label: "📥 Download UP PGT Maths — Mock Test 3 PDF",  file: base + "up-pgt-maths-mock-3.pdf" },
+      "pgt-4":  { label: "📥 Download UP PGT Maths — Mock Test 4 PDF",  file: base + "up-pgt-maths-mock-4.pdf" },
+      "pgt-5":  { label: "📥 Download UP PGT Maths — Mock Test 5 PDF",  file: base + "up-pgt-maths-mock-5.pdf" },
+      "pgt-6":  { label: "📥 Download UP PGT Maths — Mock Test 6 PDF",  file: base + "up-pgt-maths-mock-6.pdf" },
+      "pgt-7":  { label: "📥 Download UP PGT Maths — Mock Test 7 PDF",  file: base + "up-pgt-maths-mock-7.pdf" },
+      "pgt-8":  { label: "📥 Download UP PGT Maths — Mock Test 8 PDF",  file: base + "up-pgt-maths-mock-8.pdf" },
+      "pgt-9":  { label: "📥 Download UP PGT Maths — Mock Test 9 PDF",  file: base + "up-pgt-maths-mock-9.pdf" },
+      "pgt-10": { label: "📥 Download UP PGT Maths — Mock Test 10 PDF", file: base + "up-pgt-maths-mock-10.pdf" }
+    };
+
+    const titles = {
+      "tgt-1":       "UP TGT Mathematics — Mock Test 1",
+      "tgt-2":       "UP TGT Mathematics — Mock Test 2",
+      "tgt-combo5":  "UP TGT Maths — 5-Mock Test Combo (Tests 1–5)",
+      "tgt-combo10": "UP TGT Maths — 10-Mock Test Combo (Tests 1–10)",
+      "pgt-1":       "UP PGT Mathematics — Mock Test 1",
+      "pgt-2":       "UP PGT Mathematics — Mock Test 2",
+      "pgt-combo5":  "UP PGT Maths — 5-Mock Test Combo (Tests 1–5)",
+      "pgt-combo10": "UP PGT Maths — 10-Mock Test Combo (Tests 1–10)"
+    };
+
+    const bundles = {
+      "tgt-combo5":  ["tgt-1", "tgt-2", "tgt-3", "tgt-4", "tgt-5"],
+      "tgt-combo10": ["tgt-1", "tgt-2", "tgt-3", "tgt-4", "tgt-5", "tgt-6", "tgt-7", "tgt-8", "tgt-9", "tgt-10"],
+      "pgt-combo5":  ["pgt-1", "pgt-2", "pgt-3", "pgt-4", "pgt-5"],
+      "pgt-combo10": ["pgt-1", "pgt-2", "pgt-3", "pgt-4", "pgt-5", "pgt-6", "pgt-7", "pgt-8", "pgt-9", "pgt-10"]
+    };
+
+    const q = new URLSearchParams(window.location.search);
+    const id = q.get("test");
+    const payId = q.get("payment_id");
+    const box = document.getElementById("box");
+
+    if (!payId || !titles[id]) {
+      box.innerHTML = `
+        <div class="icon warn">!</div>
+        <h1>Payment Verification Required</h1>
+        <p class="sub">No active payment found. Please select a mock test from our store to purchase.</p>
+        <a href="up-tgt-pgt-mocks.html" class="btn">Go to UP TGT / PGT Store</a>
+        <p class="note">Already paid? Email your Payment ID to <a href="mailto:dg19ninety7@gmail.com">dg19ninety7@gmail.com</a>.</p>
+      `;
+    } else {
+      const keys = bundles[id] || [id];
+      const btns = keys.map(k => `<a href="${pdfs[k].file}" class="btn">${pdfs[k].label}</a>`).join("");
+
+      box.innerHTML = `
+        <div class="icon">✓</div>
+        <h1>Payment Successful!</h1>
+        <p class="sub">Your PDF download is ready below.</p>
+        <div class="receipt">
+          <div class="row"><span>Product:</span><strong>${titles[id]}</strong></div>
+          <div class="row"><span>Payment ID:</span><strong>${payId}</strong></div>
+        </div>
+        <div class="dl-list">${btns}</div>
+        <a href="index.html" class="back">&larr; Back to MERITMAXX ACADEMY</a>
+        <p class="note">Save a screenshot of your Payment ID. Need help? Email <a href="mailto:dg19ninety7@gmail.com">dg19ninety7@gmail.com</a>.</p>
+      `;
+    }
+  </script>
+</body>
+</html>
