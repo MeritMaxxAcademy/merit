@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <base href="https://meritmaxxacademy.github.io/merit/" />
+  <title>MERITMAXX ACADEMY | UP TGT &amp; PGT Mathematics Previous Years Papers</title>
+  <style>
+    :root {
+      --navy-dark: #071736;
+      --navy-mid: #0F3068;
+      --navy-light: #18428A;
+      --gold: #E5B543;
+      --gold-light: #F5CE67;
+      --gold-dark: #C89624;
+      --bg-page: #F4F7FC;
+      --text-dark: #0F1D36;
+      --text-muted: #52627E;
+      --white: #FFFFFF;
+      --border: #DCE4F2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      line-height: 1.55;
+    }
+
+    .top-bar {
+      background: #040E22;
+      color: var(--gold-light);
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-bottom: 1px solid rgba(229, 181, 67, 0.25);
+    }
+
+    header {
+      background: var(--navy-dark);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 1.15rem;
+      letter-spacing: 0.8px;
+    }
+
+    .brand span { color: var(--gold-light); }
+
+    .nav-buy {
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+      color: var(--navy-dark);
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 900;
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+
+    .hero {
+      background: radial-gradient(circle at top right, #163E82 0%, var(--navy-dark) 70%);
+      color: var(--white);
+      padding: 42px 18px 48px;
+      text-align: center;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .hero-inner { max-width: 780px; margin: 0 auto; }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(229, 181, 67, 0.16);
+      border: 1px solid rgba(229, 181, 67, 0.5);
+      color: var(--gold-light);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 { font-size: 2rem; font-weight: 900; line-height: 1.2; margin-bottom: 12px; }
+    .hero h1 span { color: var(--gold-light); }
+    .hero p { color: #CBD8F0; font-size: 0.98rem; margin-bottom: 22px; }
+
+    .hero-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+    .btn-gold {
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+      color: var(--navy-dark);
+      text-decoration: none;
+      font-weight: 900;
+      padding: 13px 24px;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      box-shadow: 0 6px 18px rgba(229, 181, 67, 0.3);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-size: 0.96rem;
+    }
+
+    .section { max-width: 1140px; margin: 0 auto; padding: 44px 18px; }
+    .section-header { text-align: center; margin-bottom: 28px; }
+    .section-header h2 { font-size: 1.7rem; font-weight: 900; color: var(--navy-dark); margin-bottom: 6px; }
+    .section-header p { color: var(--text-muted); font-size: 0.95rem; }
+
+    .group-title {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--navy-dark);
+      border-left: 4px solid var(--gold-dark);
+      padding-left: 12px;
+      margin: 28px 0 18px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(7, 23, 54, 0.07);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card.featured {
+      border: 2.5px solid var(--gold-dark);
+      box-shadow: 0 14px 34px rgba(200, 150, 36, 0.2);
+    }
+
+    .card-banner {
+      background: linear-gradient(135deg, #071736 0%, #0F3068 100%);
+      padding: 20px 16px;
+      text-align: center;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .banner-brand { color: var(--gold-light); font-size: 0.72rem; font-weight: 800; letter-spacing: 2px; margin-bottom: 6px; }
+    .banner-exam { color: var(--white); font-size: 1.02rem; font-weight: 800; margin-bottom: 12px; }
+    .banner-pill {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+      color: var(--navy-dark);
+      font-weight: 900;
+      font-size: 0.98rem;
+      padding: 6px 16px;
+      border-radius: 8px;
+      letter-spacing: 0.4px;
+    }
+
+    .card-body { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; }
+
+    .card-tag {
+      display: inline-block;
+      align-self: flex-start;
+      background: #EEF3FC;
+      color: var(--navy-mid);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .card.featured .card-tag { background: #FFF3D1; color: #8A5D00; }
+    .card-title { font-size: 1.12rem; font-weight: 800; color: var(--navy-dark); margin-bottom: 10px; }
+
+    .card-list {
+      list-style: none;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 18px;
+      flex-grow: 1;
+    }
+
+    .card-list li::before { content: "✓ "; color: var(--navy-light); font-weight: 900; }
+
+    .price-box {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .price-now { font-size: 1.6rem; font-weight: 900; color: var(--navy-dark); }
+    .price-old { font-size: 0.92rem; color: #8A99B5; text-decoration: line-through; }
+    .price-save { background: #E6F7ED; color: #137333; font-size: 0.74rem; font-weight: 800; padding: 3px 8px; border-radius: 5px; }
+
+    .buy-now-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-weight: 900;
+      font-size: 1rem;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+      color: var(--navy-dark);
+      box-shadow: 0 6px 16px rgba(200, 150, 36, 0.25);
+    }
+
+    footer {
+      background: var(--navy-dark);
+      color: #CBD8F0;
+      text-align: center;
+      padding: 32px 18px;
+      border-top: 3px solid var(--gold);
+      font-size: 0.88rem;
+    }
+
+    footer p { margin-bottom: 6px; }
+    footer a { color: var(--gold-light); font-weight: 700; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    UP TGT &amp; PGT Mathematics Previous Years Papers — ₹19 Each | 5-Paper Combo ₹50 | All 10 Papers Combo ₹90
+  </div>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">MERITMAXX <span>ACADEMY</span></a>
+      <a href="index.html" class="nav-buy">&larr; All Courses</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="hero-badge">UP TGT &amp; PGT MATHEMATICS PYQ ARCHIVE</span>
+      <h1>Authentic <span>Solved Previous Years</span> Question Papers</h1>
+      <p>Official UP TGT &amp; UP PGT Mathematics recruitment papers (2011, 2013, 2016, 2021 &amp; 2026) with verified answer keys and detailed bilingual solutions.</p>
+      <div class="hero-btns">
+        <a href="up-tgt-pgt-pyq-checkout.html?pyq=all-combo" class="btn-gold">All 10 TGT + PGT Papers — ₹90</a>
+        <a href="#tgt-pyq" class="btn-ghost">UP TGT PYQs</a>
+        <a href="#pgt-pyq" class="btn-ghost">UP PGT PYQs</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="section-header">
+      <h2>Choose Your Previous Years Paper Package</h2>
+      <p>Tap <strong>Buy Now</strong> on any combo or individual solved paper below for instant PDF download.</p>
+    </div>
+
+    <!-- MASTER COMBO -->
+    <div class="products-grid" style="margin-bottom: 12px;">
+      <article class="card featured">
+        <div class="card-banner">
+          <div class="banner-brand">MERITMAXX ACADEMY</div>
+          <div class="banner-exam">UP TGT + UP PGT Mathematics</div>
+          <div class="banner-pill">ALL 10 SOLVED PYQ PAPERS COMBO</div>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">COMPLETE ARCHIVE • SAVE ₹100</span>
+          <h3 class="card-title">Complete UP TGT &amp; PGT Maths PYQ Pack (2011–2026)</h3>
+          <ul class="card-list">
+            <li>All 5 UP TGT Maths Papers + All 5 UP PGT Maths Papers (10 PDFs)</li>
+            <li>Covers 2011, 2013, 2016, 2021 &amp; 2026 Recruitment Exams</li>
+            <li>Bilingual Format with Official Answer Keys &amp; Detailed Solutions</li>
+          </ul>
+          <div class="price-box">
+            <span class="price-now">₹90</span>
+            <span class="price-old">₹190</span>
+            <span class="price-save">ALL 10 PDFs</span>
+          </div>
+          <a href="up-tgt-pgt-pyq-checkout.html?pyq=all-combo" class="buy-now-btn">Buy Now — ₹90</a>
+        </div>
+      </article>
+    </div>
+
+    <!-- SECTION 1: UP TGT MATHEMATICS PYQs -->
+    <h3 class="group-title" id="tgt-pyq">1. UP TGT Mathematics Previous Years Papers</h3>
+    <div class="products-grid">
+
+      <!-- TGT PYQ Combo -->
+      <article class="card featured">
+        <div class="card-banner">
+          <div class="banner-brand">MERITMAXX ACADEMY</div>
+          <div class="banner-exam">UP TGT Mathematics</div>
+          <div class="banner-pill">ALL 5 TGT PYQ COMBO</div>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">BEST FOR TGT • SAVE ₹45</span>
+          <h3 class="card-title">UP TGT Maths — All 5 Solved Papers (2011–2026)</h3>
+          <ul class="card-list">
+            <li>Complete Set of 5 UP TGT Mathematics Papers (2011, 2013, 2016, 2021, 2026)</li>
+            <li>Verified Official Answer Keys &amp; Step-by-Step Bilingual Solutions</li>
+            <li>Instant Download of All 5 PDFs</li>
+          </ul>
+          <div class="price-box">
+            <span class="price-now">₹50</span>
+            <span class="price-old">₹95</span>
+            <span class="price-save">5 PDFs</span>
+          </div>
+          <a href="up-tgt-pgt-pyq-checkout.html?pyq=tgt-combo" class="buy-now-btn">Buy Now — ₹50</a>
+        </div>
+      </article>
+
+      <!-- TGT 2026 -->
+      <article class="card">
+        <div class="card-banner">
+          <div class="banner-brand">MERITMAXX ACADEMY</div>
+          <div class="banner-exam">UP TGT Mathematics</div>
+          <div class="banner-pill">2026 SOLVED PAPER</div>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">LATEST 2026 PAPER</span>
+          <h3 class="card-title">UP TGT Mathematics — 2026 Solved Paper</h3>
+          <ul class="card-list">
+            <li>Complete Bilingual Question Paper in Hindi &amp; English</li>
+            <li>Includes Verified Answer Key &amp; Detailed Solutions</li>
+            <li>Instant Downloadable PDF</li>
+          </ul>
+          <div class="price-box">
+            <span class="price-now">₹19</span>
+            <span class="price-old">₹50</span>
+            <span class="price-save">62% OFF</span>
+          </div>
+          <a href="up-tgt-pgt-pyq-checkout.html?pyq=tgt-2026" class="buy-now-btn">Buy Now — ₹19</a>
+        </div>
+      </article>
+
+      <!-- TGT 2021 -->
+      <article class="card">
+        <div class="card-banner">
+          <div class="banner-brand">MERITMAXX ACADEMY</div>
+          <div class="banner-exam">UP TGT Mathematics</div>
+          <div class="banner-pill">2021 SOLVED PAPER</div>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">PREVIOUS YEAR PAPER</span>
+          <h3 class="card-title">UP TGT Mathematics — 2021 Solved Paper</h3>
+          <ul class="card-list">
+            <li>125 Official Questions in Hindi &amp; English</li>
+            <li>Includes Official Answer Key &amp; Detailed Solutions</li>
+            <li>Instant Downloadable PDF</li>
+          </ul>
+          <div class="price-box">
+            <span class="price-now">₹19</span>
+            <span class="price-old">₹50</span>
+            <span class="price-save">62% OFF</span>
+          </div>
+          <a href="up-tgt-pgt-pyq-checkout.html?pyq=tgt-2021" class="buy-now-btn">Buy Now — ₹19</a>
+        </div>
+      </article>
+
+      <!-- TGT 2016 -->
+      <article class="card">
+        <div class="card-banner">
+          <div class="banner-brand">MERITMAXX ACADEMY</div>
+          <div class="banner-exam">UP TGT Mathematics</div>
+          <div class="banner-pill">2016 SOLVED PAPER</div>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">PREVIOUS YEAR PAPER</span>
+          <h3 class="card-title">UP TGT Mathematics — 2016 Solved Paper</h3>
+          <ul class="card-list">
+            <li>125 Official Questions in Hindi &amp; English</li>
+            <li>Includes Official Answer Key &amp; Detailed Solutions</li>
+            <li>Instant Downloadable PDF</li>
+          </ul>
+          <div class="price-box">
+            <span class="price-now">₹19</span>
+            <span class="price-old">₹50</span>
+            <span class="price-save">62% OFF</span>
+          </div>
+          <a href="up-tgt-pgt-pyq-checkout.html?pyq=tgt-2016" class="buy-now-btn">Buy Now — ₹19</a>
+        </div>
+      </article>
+
+      <!-- TGT 2013 -->
+      <article class="card">
+        <div class="card-banner">
+          <div class="banner-brand">MERITMAXX ACADEMY</div>
+          <div class="banner-exam">UP TGT Mathematics</div>
+          <div class="banner-pill">2013 SOLVED PAPER</div>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">PREVIOUS YEAR PAPER</span>
+          <h3 class="card-title">UP TGT Mathematics — 2013 Solved Paper</h3>
+          <ul class="card-list">
+            <li>125 Official Questions in Hindi &amp; English</li>
+            <li>Includes Official Answer Key &amp; Detailed Solutions</li>
+            <li>Instant Downloadable PDF</li>
+          </ul>
+          <div class="price-box">
+            <span class="price-now">₹19</span>
+            <span class="price-old">₹50</span>
+            <span class="price-save">62% OFF</span>
+          </div>
+          <a href="up-tgt-pgt-pyq-checkout.html?pyq=tgt-2013" class="buy-now-btn">Buy Now — ₹19</a>
+        </div>
+      </article>
+
+      <!-- TGT 2011 -->
+      <article class="card">
+        <div class="card-banner">
+          <div class="banner-brand">MERITMAXX ACADEMY</div>
+          <div class="banner-exam">UP TGT Mathematics</div>
+          <div class="banner-pill">2011 SOLVED PAPER</div>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">PREVIOUS YEAR PAPER</span>
+          <h3 class="card-title">UP TGT Mathematics — 2011 Solved Paper</h3>
+          <ul class="card-list">
+            <li>125 Official Questions in Hindi &amp; English</li>
+            <li>Includes Official Answer Key &amp; Detailed Solutions</li>
+            <li>Instant Downloadable PDF</li>
+          </ul>
+          <div class="price-box">
+            <span class="price-now">₹19</span>
+            <span class="price-old">₹50</span>
+            <span class="price-save">62% OFF</span>
+          </div>
+          <a href="up-tgt-pgt-pyq-checkout.html?pyq=tgt-2011" class="buy-now-btn">Buy Now — ₹19</a>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- SECTION 2: UP PGT MATHEMATICS PYQs -->
+    <h3 class="group-title" id="pgt-pyq">2. UP PGT Mathematics Previous Years Papers</h3>
+    <div class="products-grid">
+
+      <!-- PGT PYQ Combo -->
+      <article class="card featured">
+        <div class="card-banner">
+          <div class="banner-brand">MERITMAXX ACADEMY</div>
+          <div class="banner-exam">UP PGT Mathematics</div>
+          <div class="banner-pill">ALL 5 PGT PYQ COMBO</div>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">BEST FOR PGT • SAVE ₹45</span>
+          <h3 class="card-title">UP PGT Maths — All 5 Solved Papers (2011–2026)</h3>
+          <ul class="card-list">
+            <li>Complete Set of 5 UP PGT Mathematics Papers (2011, 2013, 2016, 2021, 2026)</li>
+            <li>Verified Official Answer Keys &amp; Step-by-Step Bilingual Solutions</li>
+            <li>Instant Download of All 5 PDFs</li>
+          </ul>
+          <div class="price-box">
+            <span class="price-now">₹50</span>
+            <span class="price-old">₹95</span>
+            <span class="price-save">5 PDFs</span>
+          </div>
+          <a href="up-tgt-pgt-pyq-checkout.html?pyq=pgt-combo" class="buy-now-btn">Buy Now — ₹50</a>
+        </div>
+      </article>
+
+      <!-- PGT 2026 -->
+      <article class="card">
+        <div class="card-banner">
+          <div class="banner-brand">MERITMAXX ACADEMY</div>
+          <div class="banner-exam">UP PGT Mathematics</div>
+          <div class="banner-pill">2026 SOLVED PAPER</div>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">LATEST 2026 PAPER</span>
+          <h3 class="card-title">UP PGT Mathematics — 2026 Solved Paper</h3>
+          <ul class="card-list">
+            <li>Complete Bilingual Question Paper in Hindi &amp; English</li>
+            <li>Includes Verified Answer Key &amp; Detailed Solutions</li>
+            <li>Instant Downloadable PDF</li>
+          </ul>
+          <div class="price-box">
+            <span class="price-now">₹19</span>
+            <span class="price-old">₹50</span>
+            <span class="price-save">62% OFF</span>
+          </div>
+          <a href="up-tgt-pgt-pyq-checkout.html?pyq=pgt-2026" class="buy-now-btn">Buy Now — ₹19</a>
+        </div>
+      </article>
+
+      <!-- PGT 2021 -->
+      <article class="card">
+        <div class="card-banner">
+          <div class="banner-brand">MERITMAXX ACADEMY</div>
+          <div class="banner-exam">UP PGT Mathematics</div>
+          <div class="banner-pill">2021 SOLVED PAPER</div>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">PREVIOUS YEAR PAPER</span>
+          <h3 class="card-title">UP PGT Mathematics — 2021 Solved Paper</h3>
+          <ul class="card-list">
+            <li>125 Official Questions in Hindi &amp; English</li>
+            <li>Includes Official Answer Key &amp; Detailed Solutions</li>
+            <li>Instant Downloadable PDF</li>
+          </ul>
+          <div class="price-box">
+            <span class="price-now">₹19</span>
+            <span class="price-old">₹50</span>
+            <span class="price-save">62% OFF</span>
+          </div>
+          <a href="up-tgt-pgt-pyq-checkout.html?pyq=pgt-2021" class="buy-now-btn">Buy Now — ₹19</a>
+        </div>
+      </article>
+
+      <!-- PGT 2016 -->
+      <article class="card">
+        <div class="card-banner">
+          <div class="banner-brand">MERITMAXX ACADEMY</div>
+          <div class="banner-exam">UP PGT Mathematics</div>
+          <div class="banner-pill">2016 SOLVED PAPER</div>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">PREVIOUS YEAR PAPER</span>
+          <h3 class="card-title">UP PGT Mathematics — 2016 Solved Paper</h3>
+          <ul class="card-lis
