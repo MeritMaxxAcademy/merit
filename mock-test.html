@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Checkout | Merit Maxx Academy</title>
+  <title>Checkout | MERITMAXX ACADEMY</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #F4F7FC; color: #0F1D36; line-height: 1.5; }
@@ -37,8 +37,8 @@
 <body>
 
   <header>
-    <a href="index.html" class="brand">MERIT MAXX <span>ACADEMY</span></a>
-    <a href="index.html" class="back">&larr; Back</a>
+    <a href="index.html" class="brand">MERITMAXX <span>ACADEMY</span></a>
+    <a href="upsc-principal.html" class="back">&larr; Back</a>
   </header>
 
   <main class="wrap">
@@ -83,7 +83,7 @@
           <input type="tel" id="uPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required />
         </div>
         <button type="submit" class="btn" id="payBtn">Buy Now — ₹19</button>
-        <p class="note">Secured by Razorpay • UPI, Cards &amp; NetBanking</p>
+        <p class="note">Secured by Razorpay • UPI, Cards &amp; NetBanking • Digital PDFs are non-refundable once delivered</p>
       </form>
     </div>
   </main>
@@ -93,20 +93,28 @@
     const RAZORPAY_KEY_ID = "rzp_live_U7F0QfgyQDhKjg";
 
     const tests = {
+      "combo10": { id: "combo10", tab: "10-Test Combo (₹100)", badge: "BEST VALUE • SAVE ₹90", title: "Complete 10-Mock Test Combo (Tests 1 to 10)", price: 100, q: "1,200 MCQs (10 PDFs)", m: "3,000 Marks", desc: "All 10 full-length papers (1,200 unique questions) with complete Answer Keys & Explanations." },
+      "combo": { id: "combo", tab: "5-Test Combo (₹60)", badge: "POPULAR PACK • SAVE ₹35", title: "5-Mock Test Combo (Tests 1 to 5)", price: 60, q: "600 MCQs (5 PDFs)", m: "1,500 Marks", desc: "First 5 full-length papers (600 unique questions) with complete Answer Keys & Explanations." },
       "1": { id: "1", tab: "Test 1 (₹19)", badge: "FULL-LENGTH PAPER 1", title: "UPSC Principal / Vice Principal — Mock Test 1", price: 19, q: "120 MCQs", m: "300 Marks", desc: "Balanced full-length paper covering NEP 2020, CCS Conduct/CCA Rules, GFR 2017 & General Ability." },
       "2": { id: "2", tab: "Test 2 (₹19)", badge: "FULL-LENGTH PAPER 2", title: "UPSC Principal / Vice Principal — Mock Test 2", price: 19, q: "120 MCQs", m: "300 Marks", desc: "Statement & assertion-reasoning questions across FR/SR, Leave Rules, RTE Act & Aptitude." },
       "3": { id: "3", tab: "Test 3 (₹19)", badge: "FULL-LENGTH PAPER 3", title: "UPSC Principal / Vice Principal — Mock Test 3", price: 19, q: "120 MCQs", m: "300 Marks", desc: "School Leadership, Psychometrics, GeM Procurement, Pension Rules & Logical Reasoning." },
       "4": { id: "4", tab: "Test 4 (₹19)", badge: "FULL-LENGTH PAPER 4", title: "UPSC Principal / Vice Principal — Mock Test 4", price: 19, q: "120 MCQs", m: "300 Marks", desc: "Tricky multi-statement drills covering POCSO, RPwD Act 2016, RTI Act, Accounting & GK." },
-      "5": { id: "5", tab: "Test 5 (₹19)", badge: "FULL-LENGTH PAPER 5", title: "UPSC Principal / Vice Principal — Mock Test 5", price: 19, q: "120 MCQs", m: "300 Marks", desc: "Final full-syllabus simulation paper with exact UPSC weightage and detailed solutions." },
-      "combo": { id: "combo", tab: "5-Test Combo (₹60)", badge: "BEST VALUE • SAVE ₹35", title: "Complete 5-Mock Test Combo (Tests 1 to 5)", price: 60, q: "600 MCQs (5 PDFs)", m: "1500 Marks", desc: "All 5 full-length papers (600 unique questions) with complete Answer Keys & Explanations." }
+      "5": { id: "5", tab: "Test 5 (₹19)", badge: "FULL-LENGTH PAPER 5", title: "UPSC Principal / Vice Principal — Mock Test 5", price: 19, q: "120 MCQs", m: "300 Marks", desc: "Full-syllabus simulation paper with exact UPSC weightage and detailed solutions." },
+      "6": { id: "6", tab: "Test 6 (₹19)", badge: "FULL-LENGTH PAPER 6", title: "UPSC Principal / Vice Principal — Mock Test 6", price: 19, q: "120 MCQs", m: "300 Marks", desc: "Multi-statement & pair-matching UPSC rigor across Educational Administration & Finance." },
+      "7": { id: "7", tab: "Test 7 (₹19)", badge: "FULL-LENGTH PAPER 7", title: "UPSC Principal / Vice Principal — Mock Test 7", price: 19, q: "120 MCQs", m: "300 Marks", desc: "Deep-dive statutory practice across CCS Conduct, CCA, Leave Rules & FR/SR." },
+      "8": { id: "8", tab: "Test 8 (₹19)", badge: "FULL-LENGTH PAPER 8", title: "UPSC Principal / Vice Principal — Mock Test 8", price: 19, q: "120 MCQs", m: "300 Marks", desc: "NEP 2020, NCF-SE, School Pedagogy, Measurement & Evaluation focus." },
+      "9": { id: "9", tab: "Test 9 (₹19)", badge: "FULL-LENGTH PAPER 9", title: "UPSC Principal / Vice Principal — Mock Test 9", price: 19, q: "120 MCQs", m: "300 Marks", desc: "GFR 2017, Public Procurement, Financial Management, RTI & POSH Act focus." },
+      "10": { id: "10", tab: "Test 10 (₹19)", badge: "FULL-LENGTH PAPER 10", title: "UPSC Principal / Vice Principal — Mock Test 10", price: 19, q: "120 MCQs", m: "300 Marks", desc: "Grand Finale full-syllabus UPSC simulation with comprehensive answer key." }
     };
 
+    const tabOrder = ["combo10", "combo", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"];
     const p = new URLSearchParams(window.location.search).get("test");
     const item = tests[p] || tests["1"];
 
-    document.getElementById("tabs").innerHTML = Object.values(tests).map(t =>
-      `<a href="mock-test.html?test=${t.id}" class="tab ${t.id === item.id ? "active" : ""}">${t.tab}</a>`
-    ).join("");
+    document.getElementById("tabs").innerHTML = tabOrder.map(key => {
+      const t = tests[key];
+      return `<a href="mock-test.html?test=${t.id}" class="tab ${t.id === item.id ? "active" : ""}">${t.tab}</a>`;
+    }).join("");
 
     document.getElementById("badge").textContent = item.badge;
     document.getElementById("title").textContent = item.title;
@@ -130,7 +138,7 @@
         key: RAZORPAY_KEY_ID,
         amount: item.price * 100,
         currency: "INR",
-        name: "Merit Maxx Academy",
+        name: "MERITMAXX ACADEMY",
         description: item.title,
         prefill: {
           name: document.getElementById("uName").value.trim(),
